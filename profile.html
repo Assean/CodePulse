@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會員與個人紀錄 — CodePulse</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="bg-aura flex flex-col min-h-screen">
+
+  <header class="w-full border-b border-slate-800/80 bg-[#0F172A]/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <img src="./assets/img/logo.svg" alt="CodePulse" class="w-9 h-9" />
+        <span class="font-mono-code font-bold text-lg text-[#E2E8F0]">Code<span class="text-[#22D3EE]">Pulse</span></span>
+      </a>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">練習</a>
+        <a href="./leaderboard.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">排行榜</a>
+        <a href="./profile.html" class="px-3 py-1.5 rounded-xl bg-[#22D3EE] text-[#0F172A] font-bold">帳號</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div id="status-banner" class="hidden mb-5 p-3.5 rounded-2xl text-sm"></div>
+
+    <!-- Unauthenticated Card -->
+    <section id="view-auth" class="max-w-md mx-auto bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <h1 class="text-xl font-bold text-[#E2E8F0] mb-1">登入 CodePulse 帳號</h1>
+      <p class="text-xs text-[#94A3B8] mb-5">登入後可將本機最佳紀錄（PR）同步至雲端並登上全站排行榜。</p>
+
+      <!-- Google Sign-In Container -->
+      <div id="google-btn-wrap" class="mb-5 hidden flex flex-col items-center">
+        <div id="g_id_signin"></div>
+        <div class="w-full flex items-center gap-3 my-4 text-[11px] text-[#64748B]">
+          <div class="flex-1 h-px bg-slate-700/70"></div>
+          <span>或使用 Email 備援登入</span>
+          <div class="flex-1 h-px bg-slate-700/70"></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 border-b border-slate-700/60 mb-4">
+        <button id="tab-login" type="button" class="px-3 py-2 text-sm font-semibold border-b-2 border-[#22D3EE] text-[#22D3EE]">登入</button>
+        <button id="tab-register" type="button" class="px-3 py-2 text-sm font-semibold border-b-2 border-transparent text-[#94A3B8]">註冊新帳號</button>
+      </div>
+
+      <form id="form-login" class="flex flex-col gap-3 text-sm">
+        <input name="email" type="email" required placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none" />
+        <input name="password" type="password" required placeholder="密碼" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none" />
+        <button type="submit" class="mt-2 py-2.5 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold transition-colors">登入</button>
+      </form>
+
+      <form id="form-register" class="hidden flex flex-col gap-3 text-sm">
+        <input name="display_name" type="text" required maxlength="50" placeholder="顯示暱稱" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none" />
+        <input name="email" type="email" required placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none" />
+        <input name="password" type="password" required minlength="8" placeholder="密碼（至少 8 碼）" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none" />
+        <button type="submit" class="mt-2 py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-400 text-[#0F172A] font-bold transition-colors">建立帳號</button>
+      </form>
+    </section>
+
+    <!-- Authenticated Profile View -->
+    <section id="view-profile" class="hidden flex flex-col gap-5">
+      <div class="bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-2xl font-bold text-[#E2E8F0]" id="prof-name">--</h1>
+            <span class="font-mono-code text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE]" id="prof-role">user</span>
+          </div>
+          <p class="text-xs text-[#94A3B8] mt-0.5" id="prof-email">--</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-sync-local" type="button" class="px-4 py-2 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-xs sm:text-sm">同步本機 PR 到雲端</button>
+          <button id="btn-logout" type="button" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-[#E2E8F0] text-xs sm:text-sm">登出</button>
+        </div>
+      </div>
+
+      <div class="bg-[#1E293B] border border-slate-700/60 rounded-2xl p-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+          <span class="font-mono-code text-[#22D3EE]" id="prof-rank">Lv 1 • Spark</span>
+          <span class="font-mono-code text-[#94A3B8]" id="prof-xp">0 XP</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#0F172A] rounded-full overflow-hidden">
+          <div id="prof-xp-bar" class="h-full bg-gradient-to-r from-[#22D3EE] to-[#10B981] rounded-full" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="bg-[#1E293B] border border-slate-700/60 rounded-3xl p-5 sm:p-6">
+        <h2 class="text-lg font-bold text-[#E2E8F0] mb-4">雲端個人最佳紀錄（PR）</h2>
+        <div id="prof-pr-empty" class="py-8 text-center text-sm text-[#94A3B8]">尚無雲端最佳紀錄，可以點擊「同步本機 PR 到雲端」或完成一場練習。</div>
+        <div class="overflow-x-auto">
+          <table id="prof-pr-table" class="hidden w-full text-left text-xs sm:text-sm font-mono-code">
+            <thead>
+              <tr class="text-[#94A3B8] border-b border-slate-700/70 font-sans">
+                <th class="py-2 pr-3">軌道</th>
+                <th class="py-2 px-3">模式</th>
+                <th class="py-2 px-3 text-right">最高 Net WPM</th>
+                <th class="py-2 px-3 text-right">耗時</th>
+                <th class="py-2 pl-3 text-right">正確率</th>
+              </tr>
+            </thead>
+            <tbody id="prof-pr-tbody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/typing-engine.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      let csrfToken = "";
+
+      const banner = document.getElementById("status-banner");
+      const viewAuth = document.getElementById("view-auth");
+      const viewProfile = document.getElementById("view-profile");
+
+      function showBanner(msg, type = "info") {
+        banner.textContent = msg;
+        banner.className = `mb-5 p-3.5 rounded-2xl text-sm border ${
+          type === "error"
+            ? "bg-rose-500/15 border-rose-500/40 text-rose-300"
+            : type === "success"
+            ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
+            : "bg-cyan-500/10 border-cyan-500/30 text-cyan-200"
+        }`;
+        banner.classList.remove("hidden");
+      }
+
+      async function handleGoogleCredential(response) {
+        try {
+          const res = await fetch("./api/auth/google.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ credential: response.credential })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Google 登入失敗");
+          showBanner("Google 登入成功！", "success");
+          loadMe();
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      }
+
+      function initGoogleButton(clientId) {
+        if (!clientId || !window.google || !window.google.accounts) return;
+        document.getElementById("google-btn-wrap").classList.remove("hidden");
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleGoogleCredential
+        });
+        window.google.accounts.id.renderButton(document.getElementById("g_id_signin"), {
+          theme: "filled_black",
+          size: "large",
+          text: "continue_with",
+          shape: "pill",
+          width: 280
+        });
+      }
+
+      function renderProfile(user, prs) {
+        viewAuth.classList.add("hidden");
+        viewProfile.classList.remove("hidden");
+
+        document.getElementById("prof-name").textContent = user.display_name;
+        document.getElementById("prof-email").textContent = user.email;
+        document.getElementById("prof-role").textContent = user.role;
+
+        const info = window.CodePulseEngine.computeLevelInfo(user.xp || 0);
+        document.getElementById("prof-rank").textContent = `Lv ${info.level} • ${info.rank.en}（${info.rank.zh}）`;
+        document.getElementById("prof-xp").textContent = `${user.xp} XP（${info.xpIntoLevel}/${info.xpNeeded}）`;
+        document.getElementById("prof-xp-bar").style.width = `${info.pct}%`;
+
+        const empty = document.getElementById("prof-pr-empty");
+        const table = document.getElementById("prof-pr-table");
+        const tbody = document.getElementById("prof-pr-tbody");
+        if (!prs || prs.length === 0) {
+          empty.classList.remove("hidden");
+          table.classList.add("hidden");
+        } else {
+          empty.classList.add("hidden");
+          table.classList.remove("hidden");
+          tbody.innerHTML = "";
+          prs.forEach(p => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td class="py-2.5 pr-3 text-[#E2E8F0]"></td>
+              <td class="py-2.5 px-3 text-[#94A3B8]"></td>
+              <td class="py-2.5 px-3 text-right font-bold text-[#22D3EE]">${Number(p.best_wpm).toFixed(1)}</td>
+              <td class="py-2.5 px-3 text-right text-[#E2E8F0]">${(Number(p.best_duration_ms) / 1000).toFixed(2)}s</td>
+              <td class="py-2.5 pl-3 text-right text-[#10B981]">${Number(p.best_accuracy).toFixed(1)}%</td>
+            `;
+            tr.querySelector("td:nth-child(1)").textContent = p.track_id;
+            tr.querySelector("td:nth-child(2)").textContent = p.mode === "time" ? `${p.mode_value}s` : `${p.mode_value} 詞`;
+            tbody.appendChild(tr);
+          });
+        }
+      }
+
+      async function loadMe() {
+        try {
+          const res = await fetch("./api/auth/me.php");
+          const data = await res.json();
+          csrfToken = data.csrf_token || "";
+          if (data.authenticated && data.user) {
+            renderProfile(data.user, data.personal_bests || []);
+          } else {
+            viewProfile.classList.add("hidden");
+            viewAuth.classList.remove("hidden");
+            if (data.google_client_id) {
+              setTimeout(() => initGoogleButton(data.google_client_id), 250);
+            }
+          }
+        } catch (err) {
+          showBanner("目前無法連線至 PHP 後端（若位於靜態鏡像站，登入與雲端同步需在正式站執行）。", "info");
+        }
+      }
+
+      // Tabs
+      const tabLogin = document.getElementById("tab-login");
+      const tabReg = document.getElementById("tab-register");
+      const formLogin = document.getElementById("form-login");
+      const formReg = document.getElementById("form-register");
+
+      tabLogin.addEventListener("click", () => {
+        tabLogin.className = "px-3 py-2 text-sm font-semibold border-b-2 border-[#22D3EE] text-[#22D3EE]";
+        tabReg.className = "px-3 py-2 text-sm font-semibold border-b-2 border-transparent text-[#94A3B8]";
+        formLogin.classList.remove("hidden");
+        formReg.classList.add("hidden");
+      });
+      tabReg.addEventListener("click", () => {
+        tabReg.className = "px-3 py-2 text-sm font-semibold border-b-2 border-[#22D3EE] text-[#22D3EE]";
+        tabLogin.className = "px-3 py-2 text-sm font-semibold border-b-2 border-transparent text-[#94A3B8]";
+        formReg.classList.remove("hidden");
+        formLogin.classList.add("hidden");
+      });
+
+      formLogin.addEventListener("submit", async e => {
+        e.preventDefault();
+        const fd = new FormData(formLogin);
+        try {
+          const res = await fetch("./api/auth/login.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: fd.get("email"), password: fd.get("password") })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "登入失敗");
+          showBanner("登入成功！", "success");
+          loadMe();
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      });
+
+      formReg.addEventListener("submit", async e => {
+        e.preventDefault();
+        const fd = new FormData(formReg);
+        try {
+          const res = await fetch("./api/auth/register.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              display_name: fd.get("display_name"),
+              email: fd.get("email"),
+              password: fd.get("password")
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "註冊失敗");
+          showBanner("帳號建立成功！", "success");
+          loadMe();
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        await fetch("./api/auth/logout.php", { method: "POST" });
+        showBanner("已登出帳號。", "info");
+        loadMe();
+      });
+
+      document.getElementById("btn-sync-local").addEventListener("click", async () => {
+        let localPr = {};
+        try {
+          localPr = JSON.parse(localStorage.getItem("codepulse_best_scores") || "{}");
+        } catch (e) {
+          localPr = {};
+        }
+        const entries = Object.values(localPr);
+        if (entries.length === 0) {
+          showBanner("目前本機沒有可同步的 PR 紀錄。", "info");
+          return;
+        }
+        try {
+          const res = await fetch("./api/scores/sync-local.php", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRF-Token": csrfToken
+            },
+            body: JSON.stringify({ best_scores: entries })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "同步失敗");
+          showBanner(`同步完成！已合併 ${data.merged_count} 筆較佳紀錄至雲端。`, "success");
+          loadMe();
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      });
+
+      loadMe();
+    })();
+  </script>
+</body>
+</html>

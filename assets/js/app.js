@@ -59,6 +59,45 @@
   let bestScores = loadJSON(STORAGE_KEYS.best, {});
   let historyRecords = loadJSON(STORAGE_KEYS.history, []);
   let xpState = loadJSON(STORAGE_KEYS.xp, { totalXp: 0 });
+  const cloudState = { authenticated: false, csrfToken: "" };
+  async function checkCloudAuth() {
+    try {
+      const res = await fetch("./api/auth/me.php");
+      if (!res.ok) return;
+      const data = await res.json();
+      cloudState.authenticated = Boolean(data.authenticated);
+      cloudState.csrfToken = data.csrf_token || "";
+      if (cloudState.authenticated && data.user) {
+        xpState.totalXp = Math.max(xpState.totalXp || 0, Number(data.user.xp || 0));
+        updateHeaderXp();
+    checkCloudAuth();
+      }
+    } catch (e) {
+      // Static mirror mode — safely ignore
+    }
+  }
+  async function submitScoreToCloud(payload) {
+    if (!cloudState.authenticated || !cloudState.csrfToken) return;
+    try {
+      const res = await fetch("./api/scores/submit.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": cloudState.csrfToken
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.ok && !data.is_flagged) {
+        xpState.totalXp = Number(data.total_xp || xpState.totalXp);
+        saveJSON(STORAGE_KEYS.xp, xpState);
+        updateHeaderXp();
+      }
+    } catch (e) {
+      // ignore network failure
+    }
+  }
   sound.enabled = settings.soundEnabled;
 
   const session = {
@@ -554,6 +593,18 @@
     });
     if (historyRecords.length > 40) historyRecords = historyRecords.slice(0, 40);
     saveJSON(STORAGE_KEYS.history, historyRecords);
+    submitScoreToCloud({
+      track_id: settings.trackId,
+      mode: settings.mode,
+      mode_value: settings.modeValue,
+      wpm: netWpm,
+      raw_wpm: rawWpm,
+      accuracy: acc,
+      duration_ms: Math.round(session.elapsedMs),
+      correct_chars: session.totalCorrectChars,
+      error_chars: session.totalErrorChars,
+      word_count: session.completedWords
+    });
 
     const trackData = trackCache[settings.trackId];
     const glossLabels = { always: "全程顯示", on_error: "錯誤提示", blind: "純盲測" };

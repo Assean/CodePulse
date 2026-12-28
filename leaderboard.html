@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>排行榜 — CodePulse</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body class="bg-aura flex flex-col min-h-screen">
+
+  <header class="w-full border-b border-slate-800/80 bg-[#0F172A]/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <img src="./assets/img/logo.svg" alt="CodePulse" class="w-9 h-9" />
+        <span class="font-mono-code font-bold text-lg text-[#E2E8F0]">Code<span class="text-[#22D3EE]">Pulse</span></span>
+      </a>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">練習</a>
+        <a href="./leaderboard.html" class="px-3 py-1.5 rounded-xl bg-[#22D3EE] text-[#0F172A] font-bold">排行榜</a>
+        <a href="./profile.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">帳號</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-5">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold text-[#E2E8F0]">全站 Top 50 排行榜</h1>
+        <p class="text-xs sm:text-sm text-[#94A3B8] mt-1">僅列出通過防作弊初篩且帳號狀態正常的最佳成績。</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <section class="bg-[#1E293B] border border-slate-700/60 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5" id="lb-tracks">
+        <button data-track="php" class="pill-btn active px-3 py-1.5 rounded-xl text-xs sm:text-sm">PHP</button>
+        <button data-track="python" class="pill-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm text-[#94A3B8]">Python</button>
+        <button data-track="csharp" class="pill-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm text-[#94A3B8]">C#</button>
+        <button data-track="en_1200" class="pill-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm text-[#94A3B8]">英文 1200</button>
+        <button data-track="en_7000" class="pill-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm text-[#94A3B8]">英文 7000</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex bg-[#0F172A] rounded-xl p-1 border border-slate-700/60" id="lb-modes">
+          <button data-mode="time" class="pill-btn active px-2.5 py-1 rounded-lg text-xs">計時</button>
+          <button data-mode="words" class="pill-btn px-2.5 py-1 rounded-lg text-xs text-[#94A3B8]">字數</button>
+        </div>
+        <div class="inline-flex bg-[#0F172A] rounded-xl p-1 border border-slate-700/60 font-mono-code" id="lb-values"></div>
+      </div>
+    </section>
+
+    <!-- Leaderboard Table Card -->
+    <section class="bg-[#1E293B] border border-slate-700/60 rounded-3xl p-4 sm:p-6 shadow-xl overflow-hidden">
+      <div id="lb-state" class="py-12 text-center text-sm text-[#94A3B8]">載入排行榜中...</div>
+      <div class="overflow-x-auto">
+        <table id="lb-table" class="hidden w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="text-[#94A3B8] border-b border-slate-700/70">
+              <th class="py-2.5 pr-3 w-12">名次</th>
+              <th class="py-2.5 px-3">玩家</th>
+              <th class="py-2.5 px-3 text-right">Net WPM</th>
+              <th class="py-2.5 px-3 text-right">正確率</th>
+              <th class="py-2.5 px-3 text-right">耗時</th>
+              <th class="py-2.5 pl-3 text-right hidden sm:table-cell">更新時間</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody" class="divide-y divide-slate-800/80 font-mono-code"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const MODE_VALUES = { time: [15, 30, 60, 120], words: [15, 30, 50, 100] };
+      let state = { track: "php", mode: "time", value: 30 };
+
+      const elTracks = document.getElementById("lb-tracks");
+      const elModes = document.getElementById("lb-modes");
+      const elValues = document.getElementById("lb-values");
+      const elState = document.getElementById("lb-state");
+      const elTable = document.getElementById("lb-table");
+      const elTbody = document.getElementById("lb-tbody");
+
+      function renderValues() {
+        elValues.innerHTML = "";
+        MODE_VALUES[state.mode].forEach(v => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = state.mode === "time" ? `${v}s` : `${v}`;
+          b.className = `pill-btn px-2.5 py-1 rounded-lg text-xs ${state.value === v ? "active" : "text-[#94A3B8]"}`;
+          b.addEventListener("click", () => {
+            state.value = v;
+            renderValues();
+            loadBoard();
+          });
+          elValues.appendChild(b);
+        });
+      }
+
+      async function loadBoard() {
+        elTable.classList.add("hidden");
+        elState.classList.remove("hidden");
+        elState.textContent = "載入排行榜中...";
+        try {
+          const qs = new URLSearchParams({
+            track_id: state.track,
+            mode: state.mode,
+            mode_value: String(state.value)
+          });
+          const res = await fetch(`./api/scores/leaderboard.php?${qs}`);
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "無法讀取排行榜");
+
+          const rows = data.entries || [];
+          if (rows.length === 0) {
+            elState.textContent = "這個項目目前還沒有上榜紀錄，快來搶下第一名！";
+            return;
+          }
+
+          elTbody.innerHTML = "";
+          rows.forEach((r, idx) => {
+            const tr = document.createElement("tr");
+            tr.className = idx < 3 ? "bg-cyan-500/5" : "";
+            const rankBadge = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+            const dateStr = r.updated_at ? new Date(r.updated_at.replace(" ", "T")).toLocaleDateString("zh-TW") : "";
+            tr.innerHTML = `
+              <td class="py-3 pr-3 font-bold text-[#E2E8F0]">${rankBadge}</td>
+              <td class="py-3 px-3 font-sans">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-[#E2E8F0]"></span>
+                  <span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-slate-800 text-[#22D3EE]">Lv ${Number(r.level || 1)}</span>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-right font-bold text-[#22D3EE]">${Number(r.best_wpm).toFixed(1)}</td>
+              <td class="py-3 px-3 text-right text-[#10B981]">${Number(r.best_accuracy).toFixed(1)}%</td>
+              <td class="py-3 px-3 text-right text-[#E2E8F0]">${(Number(r.best_duration_ms) / 1000).toFixed(2)}s</td>
+              <td class="py-3 pl-3 text-right text-[#64748B] hidden sm:table-cell">${dateStr}</td>
+            `;
+            tr.querySelector("td:nth-child(2) span.font-semibold").textContent = r.display_name || "匿名玩家";
+            elTbody.appendChild(tr);
+          });
+
+          elState.classList.add("hidden");
+          elTable.classList.remove("hidden");
+        } catch (err) {
+          elState.textContent = "目前無法連線至後端 API（若在純靜態鏡像站，請前往 PHP 正式站檢視全站排行榜）。";
+        }
+      }
+
+      elTracks.querySelectorAll("button[data-track]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.track = btn.dataset.track;
+          elTracks.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === btn));
+          loadBoard();
+        });
+      });
+
+      elModes.querySelectorAll("button[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          state.value = 30;
+          elModes.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === btn));
+          renderValues();
+          loadBoard();
+        });
+      });
+
+      renderValues();
+      loadBoard();
+    })();
+  </script>
+</body>
+</html>
