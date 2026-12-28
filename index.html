@@ -9,345 +9,252 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
-<body class="bg-aura flex flex-col">
+<body class="bg-aura flex flex-col min-h-screen">
 
-  <!-- Top Navigation Header -->
+  <!-- Sticky Navigation -->
   <header class="w-full border-b border-slate-800/80 bg-[#0F172A]/85 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button id="btn-logo-home" type="button" class="flex items-center gap-2.5 group focus:outline-none" title="回到練習主頁 / 重新洗牌">
-        <img src="./assets/img/logo.svg" alt="CodePulse Logo" class="w-9 h-9 shrink-0" />
-        <div class="flex flex-col items-start leading-tight">
-          <div class="flex items-center gap-1.5">
-            <span class="font-mono-code font-bold text-lg sm:text-xl tracking-tight text-[#E2E8F0] group-hover:text-white transition-colors">
-              Code<span class="text-[#22D3EE]">Pulse</span>
-            </span>
-            <span class="hidden sm:inline-block text-[10px] font-mono-code uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">v1.0</span>
-          </div>
-          <span class="hidden md:block text-[11px] text-[#94A3B8]">程式語法與英文單字極速練習器</span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 group">
+        <img src="./assets/img/logo.svg" alt="CodePulse Logo" class="w-9 h-9" />
+        <div class="flex items-center gap-2">
+          <span class="font-mono-code font-bold text-lg sm:text-xl tracking-tight text-[#E2E8F0]">Code<span class="text-[#22D3EE]">Pulse</span></span>
+          <span class="hidden sm:inline-block text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">v1.0</span>
         </div>
-      </button>
+      </a>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="btn-open-profile" type="button" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 transition-colors" title="檢視本機紀錄與最佳成績">
-          <span class="w-2 h-2 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]"></span>
-          <span class="font-mono-code text-xs text-[#E2E8F0] tabular-nums" id="header-level">Lv 1</span>
-          <span class="hidden sm:inline text-xs text-[#94A3B8]" id="header-rank">Spark</span>
-        </button>
-
-        <button id="btn-sound-toggle" type="button" class="p-2 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 text-[#94A3B8] hover:text-[#22D3EE] transition-colors" title="切換機械鍵盤音效" aria-label="切換音效">
-          <svg id="icon-sound-on" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg id="icon-sound-off" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
-        </button>
-
-        <a href="./battle.html" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 text-xs sm:text-sm text-[#94A3B8] hover:text-[#22D3EE] transition-colors">對戰</a>
-        <a href="./leaderboard.html" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 text-xs sm:text-sm text-[#94A3B8] hover:text-[#22D3EE] transition-colors">排行榜</a>
-        <a href="./profile.html" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 text-xs sm:text-sm text-[#94A3B8] hover:text-[#22D3EE] transition-colors">帳號</a>
-        <button id="btn-open-records" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 text-xs sm:text-sm text-[#E2E8F0] transition-colors">
-          <svg class="w-4 h-4 text-[#22D3EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20V10"></path>
-            <path d="M18 20V4"></path>
-            <path d="M6 20v-4"></path>
-          </svg>
-          <span class="hidden sm:inline">紀錄</span>
-        </button>
-      </div>
+      <nav class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <a href="./battle.html" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[#94A3B8] hover:text-[#22D3EE] transition-colors">對戰</a>
+        <a href="./leaderboard.html" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[#94A3B8] hover:text-[#22D3EE] transition-colors">排行榜</a>
+        <a href="./profile.html" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[#94A3B8] hover:text-[#22D3EE] transition-colors">帳號</a>
+        <a href="./practice.html" class="px-3.5 sm:px-4 py-1.5 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold shadow-lg shadow-cyan-500/20 transition-all">開始使用</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col gap-5 sm:gap-6">
-    <!-- Control Bar Card -->
-    <section class="w-full bg-[#1E293B] border border-slate-700/60 rounded-2xl p-3 sm:p-4 shadow-lg shadow-black/20 flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5" id="track-selector" role="group" aria-label="訓練軌道選擇"></div>
-        <div class="flex items-center gap-1.5 text-[11px] font-mono-code text-[#94A3B8] px-2">
-          <span id="track-meta-badge" class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700/60">載入中...</span>
-        </div>
+  <main class="flex-1 w-full">
+
+    <!-- Live Announcement Strip (shown only when API returns active announcements) -->
+    <div id="ann-strip" class="hidden w-full bg-cyan-500/10 border-b border-cyan-500/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <span class="px-2 py-0.5 rounded bg-[#22D3EE] text-[#0F172A] font-bold text-[11px]">公告</span>
+        <span id="ann-strip-title" class="font-semibold text-[#E2E8F0]"></span>
+        <span id="ann-strip-content" class="text-[#94A3B8]"></span>
       </div>
+    </div>
 
-      <div class="h-px bg-slate-700/50 w-full"></div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm">
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center bg-[#0F172A] rounded-xl p-1 border border-slate-700/60" id="mode-selector">
-            <button type="button" data-mode="time" class="pill-btn px-2.5 py-1 rounded-lg text-[#94A3B8]">計時</button>
-            <button type="button" data-mode="words" class="pill-btn px-2.5 py-1 rounded-lg text-[#94A3B8]">字數</button>
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E293B] border border-cyan-500/30 text-xs font-mono-code text-[#22D3EE]">
+            <span class="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse"></span>
+            Type the syntax. Feel the flow.
           </div>
-          <div class="inline-flex items-center bg-[#0F172A] rounded-xl p-1 border border-slate-700/60 font-mono-code" id="value-selector"></div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#E2E8F0] leading-[1.15]">
+            邊敲邊記，<br />
+            鍛鍊你的<span class="text-[#22D3EE]">極速開發手感</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#94A3B8] max-w-xl leading-relaxed">
+            專為程式學習者打造的極速打字訓練器。結合 <strong class="text-[#E2E8F0] font-semibold">PHP、Python、C#</strong> 常用語法與 <strong class="text-[#E2E8F0] font-semibold">英文 1200／7000 單</strong>，敲擊當下直接複習極簡釋義，還能與好友開房即時 1v1 飆速對戰。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="./practice.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-base shadow-xl shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
+              <span>開始使用</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="./battle.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/80 text-[#E2E8F0] font-semibold text-base transition-colors">
+              好友即時對戰
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-[#94A3B8]">
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 免註冊立即練習</span>
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 支援手機與桌機</span>
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 100% 完全免費</span>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center bg-[#0F172A] rounded-xl p-1 border border-slate-700/60" id="gloss-selector" title="次標題解釋顯示模式">
-            <button type="button" data-gloss="always" class="pill-btn px-2 py-1 rounded-lg text-[#94A3B8] text-xs">全程顯示</button>
-            <button type="button" data-gloss="on_error" class="pill-btn px-2 py-1 rounded-lg text-[#94A3B8] text-xs">錯誤提示</button>
-            <button type="button" data-gloss="blind" class="pill-btn px-2 py-1 rounded-lg text-[#94A3B8] text-xs">純盲測</button>
-          </div>
+        <!-- Right Interactive Preview Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-[#1E293B] border border-slate-700/70 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/40 overflow-hidden">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]/80"></span>
+              </div>
+              <span id="demo-badge" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-[#0F172A] text-[#22D3EE] border border-slate-700/70">php • loop</span>
+            </div>
 
-          <button id="btn-ghost-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0F172A] border border-slate-700/60 text-xs text-[#94A3B8] hover:text-[#E2E8F0] transition-colors" title="顯示個人最佳配速游標">
-            <span class="w-2 h-2 rounded-full" id="ghost-dot" style="background-color:#475569;"></span>
-            <span>配速游標</span>
-          </button>
+            <div class="min-h-[150px] flex flex-col items-center justify-center text-center">
+              <div id="demo-word" class="font-mono-code text-4xl sm:text-5xl font-bold tracking-wide text-[#E2E8F0]"></div>
+              <div id="demo-gloss" class="mt-3 text-base text-[#94A3B8] font-medium">遍歷陣列</div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700/50 grid grid-cols-3 gap-2 text-center font-mono-code">
+              <div>
+                <div class="text-[10px] text-[#64748B]">NET WPM</div>
+                <div class="text-lg font-bold text-[#22D3EE]">84.2</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#64748B]">ACC</div>
+                <div class="text-lg font-bold text-[#10B981]">98.5%</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#64748B]">COMBO</div>
+                <div class="text-lg font-bold text-[#F59E0B]">14</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Typing View -->
-    <section id="view-typing" class="flex-1 flex flex-col justify-center gap-4">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-[#1E293B]/75 border border-slate-700/50 rounded-2xl px-4 py-3 flex flex-col">
-          <span class="text-[11px] text-[#94A3B8] font-medium" id="hud-primary-label">剩餘時間</span>
-          <span class="font-mono-code text-2xl sm:text-3xl font-bold text-[#22D3EE] tabular-nums" id="hud-primary-value">30s</span>
+    <!-- Five Tracks Showcase -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/70">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0]">五大內建訓練軌道</h2>
+          <p class="text-sm text-[#94A3B8] mt-1">一軌道一輕量 JSON 題庫，載入一次即可本機極速洗牌開局。</p>
         </div>
-        <div class="bg-[#1E293B]/75 border border-slate-700/50 rounded-2xl px-4 py-3 flex flex-col">
-          <span class="text-[11px] text-[#94A3B8] font-medium">Net WPM</span>
-          <span class="font-mono-code text-2xl sm:text-3xl font-bold text-[#E2E8F0] tabular-nums" id="hud-wpm">0</span>
-        </div>
-        <div class="bg-[#1E293B]/75 border border-slate-700/50 rounded-2xl px-4 py-3 flex flex-col">
-          <span class="text-[11px] text-[#94A3B8] font-medium">正確率</span>
-          <span class="font-mono-code text-2xl sm:text-3xl font-bold text-[#E2E8F0] tabular-nums" id="hud-acc">100%</span>
-        </div>
-        <div class="bg-[#1E293B]/75 border border-slate-700/50 rounded-2xl px-4 py-3 flex flex-col">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] text-[#94A3B8] font-medium">連擊 Combo</span>
-            <span class="text-[10px] font-mono-code text-[#94A3B8]" id="hud-pr-mini">PR --</span>
-          </div>
-          <span class="font-mono-code text-2xl sm:text-3xl font-bold text-[#E2E8F0] tabular-nums" id="hud-combo">0</span>
-        </div>
+        <a href="./practice.html" class="text-sm text-[#22D3EE] hover:underline font-medium">進入練習 →</a>
       </div>
 
-      <div class="relative w-full h-2.5 bg-[#1E293B] rounded-full overflow-hidden border border-slate-700/50">
-        <div id="ghost-pacer-bar" class="absolute top-0 bottom-0 w-1.5 bg-[#F59E0B] rounded-full shadow-[0_0_8px_#F59E0B] transition-all duration-100 hidden" style="left: 0%;" title="個人最佳紀錄配速"></div>
-        <div id="player-progress-bar" class="progress-fill h-full bg-gradient-to-r from-[#06B6D4] to-[#22D3EE] rounded-full" style="width: 0%;"></div>
-      </div>
-
-      <div id="typing-stage" tabindex="0" class="relative w-full min-h-[270px] sm:min-h-[300px] bg-[#1E293B] border border-slate-700/60 focus-within:border-[#22D3EE]/60 rounded-3xl px-5 sm:px-10 py-10 sm:py-12 flex flex-col items-center justify-center shadow-xl shadow-black/25 cursor-text select-none transition-colors">
-        <input id="typing-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="打字輸入區" />
-
-        <div class="absolute top-4 right-5 flex items-center gap-2 text-[11px] font-mono-code text-[#94A3B8]">
-          <span id="status-indicator" class="flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse"></span>
-            載入題庫中
-          </span>
-        </div>
-
-        <div class="absolute top-4 left-5">
-          <span id="current-category-tag" class="text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-[#0F172A]/80 text-[#94A3B8] border border-slate-700/60">control</span>
-        </div>
-
-        <div id="active-word-container" class="flex items-center justify-center flex-wrap font-mono-code text-4xl sm:text-6xl font-bold tracking-wide min-h-[1.3em] text-center break-all"></div>
-
-        <div id="active-gloss-container" class="mt-3 sm:mt-4 min-h-[1.8rem] flex items-center justify-center">
-          <span id="active-gloss" class="text-base sm:text-lg text-[#94A3B8] font-medium tracking-wide transition-opacity duration-150"></span>
-        </div>
-
-        <div id="upcoming-words" class="mt-8 sm:mt-10 pt-5 border-t border-slate-700/40 w-full max-w-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono-code text-sm sm:text-base text-[#94A3B8] overflow-hidden max-h-[3.2rem]"></div>
-
-        <div id="focus-hint" class="hidden absolute inset-0 rounded-3xl bg-[#0F172A]/75 backdrop-blur-[2px] flex items-center justify-center z-10">
-          <div class="px-5 py-2.5 rounded-full bg-[#1E293B] border border-[#22D3EE]/60 text-[#22D3EE] text-sm font-medium shadow-lg">
-            點擊這裡繼續輸入
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 px-1">
-        <div class="flex flex-wrap items-center gap-3 text-xs text-[#94A3B8]">
-          <span class="inline-flex items-center gap-1.5">
-            <kbd class="font-mono-code px-1.5 py-0.5 rounded bg-[#1E293B] border border-slate-700 text-[#E2E8F0]">Space</kbd>
-            確認下一個詞
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <kbd class="font-mono-code px-1.5 py-0.5 rounded bg-[#1E293B] border border-slate-700 text-[#E2E8F0]">Esc</kbd>
-            或
-            <kbd class="font-mono-code px-1.5 py-0.5 rounded bg-[#1E293B] border border-slate-700 text-[#E2E8F0]">Tab+Enter</kbd>
-            重開洗牌
-          </span>
-        </div>
-
-        <button id="btn-restart" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/70 text-sm font-medium text-[#E2E8F0] hover:text-[#22D3EE] transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-          </svg>
-          重新洗牌開局
-        </button>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+          <div class="font-mono-code text-xs text-[#22D3EE] mb-2">code</div>
+          <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">PHP</div>
+          <p class="text-xs text-[#94A3B8] mt-1">流程控制、例外處理、陣列與 OOP 語法</p>
+        </a>
+        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+          <div class="font-mono-code text-xs text-[#22D3EE] mb-2">code</div>
+          <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">Python</div>
+          <p class="text-xs text-[#94A3B8] mt-1">函式、模組匯入、資料型別與非同步語法</p>
+        </a>
+        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+          <div class="font-mono-code text-xs text-[#22D3EE] mb-2">code</div>
+          <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">C#</div>
+          <p class="text-xs text-[#94A3B8] mt-1">修飾詞、Task 非同步、LINQ 與常見關鍵字</p>
+        </a>
+        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
+          <div class="font-mono-code text-xs text-[#10B981] mb-2">vocab</div>
+          <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">英文 1200</div>
+          <p class="text-xs text-[#94A3B8] mt-1">基礎高頻常用單字與簡短中文釋義</p>
+        </a>
+        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
+          <div class="font-mono-code text-xs text-[#10B981] mb-2">vocab</div>
+          <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">英文 7000</div>
+          <p class="text-xs text-[#94A3B8] mt-1">進階閱讀與英打衝刺常用字彙</p>
+        </a>
       </div>
     </section>
 
-    <!-- Results View -->
-    <section id="view-results" class="hidden flex-1 flex flex-col justify-center">
-      <div class="w-full bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/30 flex flex-col gap-6">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2.5 mb-1">
-              <h2 class="text-xl sm:text-2xl font-bold text-[#E2E8F0]">結算成績</h2>
-              <span id="res-pr-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                突破個人最佳！
-              </span>
-            </div>
-            <p class="text-sm text-[#94A3B8]" id="res-subtitle"></p>
-          </div>
-          <div class="text-right">
-            <span class="text-xs text-[#94A3B8] block">獲得經驗值</span>
-            <span class="font-mono-code text-lg font-bold text-[#22D3EE]" id="res-xp">+0 XP</span>
-          </div>
+    <!-- Core Features -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/70">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0] mb-8">為什麼選擇 CodePulse</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-[#1E293B]/80 border border-slate-700/60 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-[#22D3EE] flex items-center justify-center font-mono-code font-bold mb-4">{ }</div>
+          <h3 class="font-bold text-lg text-[#E2E8F0] mb-2">三段式釋義提示</h3>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">自由切換「全程顯示」、「錯誤提示」與「純盲測」，在節奏流暢中兼顧語法理解與極限手速。</p>
         </div>
+        <div class="bg-[#1E293B]/80 border border-slate-700/60 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center font-mono-code font-bold mb-4">VS</div>
+          <h3 class="font-bold text-lg text-[#E2E8F0] mb-2">同題種子即時對戰</h3>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">建立 6 碼房間並透過 32-bit Seeded PRNG 同步題庫順序，雙方 3-2-1 同時開跑、即時追趕進度。</p>
+        </div>
+        <div class="bg-[#1E293B]/80 border border-slate-700/60 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-[#F59E0B] flex items-center justify-center font-mono-code font-bold mb-4">PR</div>
+          <h3 class="font-bold text-lg text-[#E2E8F0] mb-2">配速游標與雲端排行</h3>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">訪客可先存本機紀錄；登入後一鍵同步 PR、累積 XP 段位並挑戰全站 Top 50 排行榜。</p>
+        </div>
+      </div>
+    </section>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-[#0F172A] border border-slate-700/60 rounded-2xl p-4">
-            <span class="text-xs text-[#94A3B8] block">Net WPM</span>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-mono-code text-3xl sm:text-4xl font-bold text-[#22D3EE] tabular-nums" id="res-net-wpm">0</span>
-              <span class="font-mono-code text-xs font-semibold text-[#10B981] hidden" id="res-wpm-delta">+0.0</span>
-            </div>
-          </div>
-          <div class="bg-[#0F172A] border border-slate-700/60 rounded-2xl p-4">
-            <span class="text-xs text-[#94A3B8] block">正確率</span>
-            <span class="font-mono-code text-3xl sm:text-4xl font-bold text-[#E2E8F0] mt-1 block tabular-nums" id="res-acc">0%</span>
-          </div>
-          <div class="bg-[#0F172A] border border-slate-700/60 rounded-2xl p-4">
-            <span class="text-xs text-[#94A3B8] block">完成耗時</span>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-mono-code text-3xl sm:text-4xl font-bold text-[#E2E8F0] tabular-nums" id="res-time">0s</span>
-              <span class="font-mono-code text-xs font-semibold text-[#10B981] hidden" id="res-time-delta">-0.0s</span>
-            </div>
-          </div>
-          <div class="bg-[#0F172A] border border-slate-700/60 rounded-2xl p-4">
-            <span class="text-xs text-[#94A3B8] block">Raw WPM</span>
-            <span class="font-mono-code text-3xl sm:text-4xl font-bold text-[#94A3B8] mt-1 block tabular-nums" id="res-raw-wpm">0</span>
-          </div>
+    <!-- Bottom CTA -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+      <div class="bg-gradient-to-r from-[#1E293B] via-[#1E293B] to-[#0F2A3A] border border-cyan-500/30 rounded-3xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0]">準備好突破自己的 PR 了嗎？</h2>
+          <p class="text-sm text-[#94A3B8] mt-1.5">免安裝、免付費，直接點擊立即開始第一局。</p>
         </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm bg-[#0F172A]/60 rounded-2xl p-4 border border-slate-700/40">
-          <div class="flex flex-col gap-0.5">
-            <span class="text-[#94A3B8]">正確 / 錯誤字元</span>
-            <span class="font-mono-code font-semibold tabular-nums">
-              <span class="text-[#E2E8F0]" id="res-correct-chars">0</span>
-              <span class="text-[#475569]"> / </span>
-              <span class="text-[#F43F5E]" id="res-error-chars">0</span>
-            </span>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <span class="text-[#94A3B8]">完成詞數</span>
-            <span class="font-mono-code font-semibold text-[#E2E8F0] tabular-nums" id="res-words">0</span>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <span class="text-[#94A3B8]">最高連擊</span>
-            <span class="font-mono-code font-semibold text-[#F59E0B] tabular-nums" id="res-max-combo">0</span>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <span class="text-[#94A3B8]">本機等級進度</span>
-            <span class="font-mono-code font-semibold text-[#22D3EE] tabular-nums" id="res-level-progress">Lv 1 (0%)</span>
-          </div>
-        </div>
-
-        <div id="res-missed-section" class="hidden flex flex-col gap-2">
-          <span class="text-xs font-medium text-[#94A3B8]">本局需加強詞彙（打錯或漏打）：</span>
-          <div id="res-missed-list" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
-          <button id="btn-res-records" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 border border-slate-700 text-sm text-[#E2E8F0] transition-colors">
-            查看本機紀錄
-          </button>
-          <button id="btn-res-retry" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-            </svg>
-            再戰一局 (Esc)
-          </button>
-        </div>
+        <a href="./practice.html" class="px-8 py-3.5 rounded-2xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-base shadow-xl shadow-cyan-500/25 transition-all">
+          開始使用
+        </a>
       </div>
     </section>
   </main>
 
-  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] border-t border-slate-800/60">
-    <span class="font-mono-code">CodePulse • Type the syntax. Feel the flow.</span>
-    <span>成績儲存於本機瀏覽器（localStorage: <code class="font-mono-code text-[#94A3B8]">codepulse_</code>）</span>
-  </footer>
-
-  <!-- Records & PR Modal -->
-  <div id="modal-records" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-3xl max-h-[85vh] bg-[#1E293B] border border-slate-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-700/70 flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold text-[#E2E8F0]">本機成績與個人最佳紀錄（PR）</h3>
-          <p class="text-xs text-[#94A3B8]" id="modal-xp-summary">Lv 1 Spark • 累積 0 XP</p>
-        </div>
-        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg hover:bg-slate-700/60 text-[#94A3B8] hover:text-white transition-colors" aria-label="關閉視窗">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+  <!-- Footer with clickable seanweb.gt.tc link -->
+  <footer class="w-full border-t border-slate-800/80 bg-[#0F172A]/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#64748B]">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-mono-code text-[#94A3B8]">CodePulse • Type the syntax. Feel the flow.</span>
+        <span class="hidden sm:inline text-slate-700">|</span>
+        <a href="./admin/index.php" class="hover:text-[#94A3B8] transition-colors">管理後台</a>
       </div>
-
-      <div class="px-6 pt-4 pb-2">
-        <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="font-mono-code text-[#22D3EE]" id="modal-rank-label">Lv 1 • Spark（入門敲擊者）</span>
-          <span class="font-mono-code text-[#94A3B8]" id="modal-xp-next">0 / 115 XP</span>
-        </div>
-        <div class="w-full h-2 bg-[#0F172A] rounded-full overflow-hidden">
-          <div id="modal-xp-bar" class="h-full bg-gradient-to-r from-[#22D3EE] to-[#10B981] rounded-full transition-all duration-300" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <div class="px-6 pt-3 flex items-center gap-2 border-b border-slate-700/50">
-        <button id="tab-pr" type="button" class="px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-[#22D3EE] text-[#22D3EE]">最佳紀錄 (PR)</button>
-        <button id="tab-history" type="button" class="px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#94A3B8] hover:text-[#E2E8F0]">近期練習</button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto px-6 py-4">
-        <div id="panel-pr">
-          <div id="pr-empty" class="py-10 text-center text-sm text-[#94A3B8]">
-            目前還沒有本機最佳紀錄，先完成一局練習吧！
-          </div>
-          <div class="overflow-x-auto">
-            <table id="pr-table" class="hidden w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="text-[#94A3B8] border-b border-slate-700/60">
-                  <th class="py-2 pr-3 font-medium">軌道</th>
-                  <th class="py-2 px-3 font-medium">模式</th>
-                  <th class="py-2 px-3 font-medium text-right">最高 Net WPM</th>
-                  <th class="py-2 px-3 font-medium text-right">最佳耗時</th>
-                  <th class="py-2 pl-3 font-medium text-right">正確率</th>
-                </tr>
-              </thead>
-              <tbody id="pr-tbody" class="font-mono-code divide-y divide-slate-800/80"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="panel-history" class="hidden">
-          <div id="history-empty" class="py-10 text-center text-sm text-[#94A3B8]">
-            目前尚無練習歷史紀錄。
-          </div>
-          <div id="history-list" class="flex flex-col gap-2"></div>
-        </div>
-      </div>
-
-      <div class="px-6 py-3.5 border-t border-slate-700/70 bg-[#0F172A]/40 flex items-center justify-between gap-3">
-        <button id="btn-clear-ask" type="button" class="text-xs text-[#F43F5E] hover:text-rose-300 transition-colors">清除本機所有紀錄</button>
-        <div id="clear-confirm-box" class="hidden flex items-center gap-2">
-          <span class="text-xs text-[#F59E0B]">確定清除？</span>
-          <button id="btn-clear-yes" type="button" class="px-2.5 py-1 rounded-lg bg-[#F43F5E] text-white text-xs font-semibold">確定</button>
-          <button id="btn-clear-no" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 text-[#E2E8F0] text-xs">取消</button>
-        </div>
-        <button id="btn-modal-done" type="button" class="px-4 py-1.5 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-xs sm:text-sm text-[#E2E8F0] transition-colors">完成</button>
+      <div>
+        網站設計：<a href="https://seanweb.gt.tc" target="_blank" rel="noopener noreferrer" class="text-[#22D3EE] hover:text-cyan-300 hover:underline font-medium transition-colors">seanweb.gt.tc</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-[#1E293B] border border-[#22D3EE]/50 text-[#E2E8F0] text-xs sm:text-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <script>
+    (() => {
+      "use strict";
+      // Subtle animated syntax preview card
+      const demos = [
+        { badge: "php • loop", term: "foreach", gloss: "遍歷陣列" },
+        { badge: "python • exception", term: "except", gloss: "捕捉例外" },
+        { badge: "csharp • async", term: "await", gloss: "等待工作完成" },
+        { badge: "en_7000 • adj", term: "accurate", gloss: "準確的" }
+      ];
+      let dIdx = 0, charIdx = 0, deleting = false;
+      const elBadge = document.getElementById("demo-badge");
+      const elWord = document.getElementById("demo-word");
+      const elGloss = document.getElementById("demo-gloss");
 
-  <script src="./assets/js/typing-engine.js"></script>
-  <script src="./assets/js/sound.js"></script>
-  <script src="./assets/js/app.js"></script>
+      function tick() {
+        const cur = demos[dIdx];
+        elBadge.textContent = cur.badge;
+        elGloss.textContent = cur.gloss;
+        const shown = cur.term.slice(0, charIdx);
+        elWord.innerHTML = `${shown}<span class="caret-bar"></span>`;
+
+        if (!deleting && charIdx < cur.term.length) {
+          charIdx++;
+          setTimeout(tick, 130);
+        } else if (!deleting && charIdx === cur.term.length) {
+          deleting = true;
+          setTimeout(tick, 1400);
+        } else if (deleting && charIdx > 0) {
+          charIdx--;
+          setTimeout(tick, 65);
+        } else {
+          deleting = false;
+          dIdx = (dIdx + 1) % demos.length;
+          setTimeout(tick, 320);
+        }
+      }
+      tick();
+
+      // Load active announcement if backend is running
+      fetch("./api/admin/announcements.php?public=1")
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && d.ok && d.announcements && d.announcements.length > 0) {
+            const first = d.announcements[0];
+            document.getElementById("ann-strip-title").textContent = first.title;
+            document.getElementById("ann-strip-content").textContent = `— ${first.content}`;
+            document.getElementById("ann-strip").classList.remove("hidden");
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
 </body>
 </html>
