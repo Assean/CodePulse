@@ -1,0 +1,15 @@
+# 敏感環境設定（切勿提交至公開 GitHub）
+includes/config.php
+.env
+*.local.php
+
+# 備份與暫存檔
+*.sql.gz
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+
+# 編輯器設定
+.vscode/
+.idea/

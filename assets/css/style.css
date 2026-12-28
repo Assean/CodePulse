@@ -1,0 +1,146 @@
+:root {
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263449;
+      --accent: #22D3EE;
+      --accent-dim: rgba(34, 211, 238, 0.16);
+      --text-correct: #E2E8F0;
+      --text-gloss: #94A3B8;
+      --text-untyped: #475569;
+      --color-error: #F43F5E;
+      --color-success: #10B981;
+      --color-warn: #F59E0B;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-correct);
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Subtle grid aura background */
+    .bg-aura {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.05), transparent 45%);
+    }
+
+    /* Blinking pulse caret */
+    @keyframes pulseCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .caret-bar {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background-color: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+      vertical-align: middle;
+      border-radius: 2px;
+      animation: pulseCaret 1s infinite;
+      margin-right: -1.25px;
+      margin-left: -1.25px;
+    }
+
+    .caret-bar.typing-active {
+      animation: none;
+      opacity: 1;
+    }
+
+    /* Logo cursor blink */
+    @keyframes logoBlink {
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .logo-cursor {
+      animation: logoBlink 1.2s infinite;
+    }
+
+    /* Combo pulse animation */
+    @keyframes comboGlow {
+      0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0)); }
+      40% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55)); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0)); }
+    }
+    .combo-pop {
+      animation: comboGlow 0.25s ease-out;
+    }
+
+    /* Error shake */
+    @keyframes wordShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake-err {
+      animation: wordShake 0.2s ease-in-out;
+    }
+
+    /* Control pills */
+    .pill-btn {
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .pill-btn:hover {
+      color: var(--text-correct);
+      background-color: rgba(148, 163, 184, 0.12);
+    }
+    .pill-btn.active {
+      color: #0F172A;
+      background-color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Hidden typing input */
+    #typing-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+      top: 0;
+      left: 0;
+    }
+
+    /* Smooth progress bar */
+    .progress-fill {
+      transition: width 0.12s linear;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Tabular numerals for stable HUD */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }

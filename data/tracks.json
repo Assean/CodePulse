@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-28",
+  "tracks": [
+    {
+      "track_id": "php",
+      "name": "PHP",
+      "full_name": "PHP 常用語法",
+      "track_type": "code",
+      "file": "./data/php.json",
+      "count": 40
+    },
+    {
+      "track_id": "python",
+      "name": "Python",
+      "full_name": "Python 常用語法",
+      "track_type": "code",
+      "file": "./data/python.json",
+      "count": 40
+    },
+    {
+      "track_id": "csharp",
+      "name": "C#",
+      "full_name": "C# 常用語法",
+      "track_type": "code",
+      "file": "./data/csharp.json",
+      "count": 40
+    },
+    {
+      "track_id": "en_1200",
+      "name": "英文 1200",
+      "full_name": "英文基礎 1200 單",
+      "track_type": "vocab",
+      "file": "./data/en_1200.json",
+      "count": 45
+    },
+    {
+      "track_id": "en_7000",
+      "name": "英文 7000",
+      "full_name": "英文進階 7000 單",
+      "track_type": "vocab",
+      "file": "./data/en_7000.json",
+      "count": 45
+    }
+  ]
+}

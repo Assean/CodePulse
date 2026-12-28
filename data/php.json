@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "track_id": "php",
+    "name": "PHP",
+    "full_name": "PHP 常用語法",
+    "track_type": "code",
+    "version": "1.0.0",
+    "updated_at": "2026-12-28"
+  },
+  "items": [
+    {
+      "id": 1,
+      "term": "if",
+      "gloss": "條件判斷",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 2,
+      "term": "else",
+      "gloss": "否則執行",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 3,
+      "term": "elseif",
+      "gloss": "否則如果",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 4,
+      "term": "switch",
+      "gloss": "多分支判斷",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 5,
+      "term": "match",
+      "gloss": "嚴格值比對",
+      "category": "control",
+      "level": 2
+    },
+    {
+      "id": 6,
+      "term": "for",
+      "gloss": "計數迴圈",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 7,
+      "term": "foreach",
+      "gloss": "遍歷陣列",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 8,
+      "term": "while",
+      "gloss": "條件迴圈",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 9,
+      "term": "break",
+      "gloss": "跳出迴圈",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 10,
+      "term": "continue",
+      "gloss": "略過本次迭代",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 11,
+      "term": "function",
+      "gloss": "宣告函式",
+      "category": "func",
+      "level": 1
+    },
+    {
+      "id": 12,
+      "term": "return",
+      "gloss": "回傳結果",
+      "category": "func",
+      "level": 1
+    },
+    {
+      "id": 13,
+      "term": "try",
+      "gloss": "嘗試執行區塊",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 14,
+      "term": "catch",
+      "gloss": "捕捉例外錯誤",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 15,
+      "term": "finally",
+      "gloss": "最終必執行",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 16,
+      "term": "throw",
+      "gloss": "拋出例外",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 17,
+      "term": "class",
+      "gloss": "定義類別",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 18,
+      "term": "public",
+      "gloss": "公開存取",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 19,
+      "term": "private",
+      "gloss": "私有存取",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 20,
+      "term": "protected",
+      "gloss": "保護存取",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 21,
+      "term": "extends",
+      "gloss": "繼承父類別",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 22,
+      "term": "implements",
+      "gloss": "實作介面",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 23,
+      "term": "interface",
+      "gloss": "定義介面",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 24,
+      "term": "namespace",
+      "gloss": "命名空間",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 25,
+      "term": "require",
+      "gloss": "強制載入檔案",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 26,
+      "term": "include",
+      "gloss": "載入檔案",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 27,
+      "term": "echo",
+      "gloss": "輸出內容",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 28,
+      "term": "isset",
+      "gloss": "檢查是否已設",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 29,
+      "term": "empty",
+      "gloss": "檢查是否為空",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 30,
+      "term": "array",
+      "gloss": "陣列型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 31,
+      "term": "count",
+      "gloss": "計算元素數",
+      "category": "array",
+      "level": 1
+    },
+    {
+      "id": 32,
+      "term": "explode",
+      "gloss": "依分隔切字串",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 33,
+      "term": "implode",
+      "gloss": "陣列串成字串",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 34,
+      "term": "strlen",
+      "gloss": "取得字串長度",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 35,
+      "term": "trim",
+      "gloss": "移除頭尾空白",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 36,
+      "term": "json_encode",
+      "gloss": "轉為 JSON",
+      "category": "data",
+      "level": 2
+    },
+    {
+      "id": 37,
+      "term": "json_decode",
+      "gloss": "解析 JSON",
+      "category": "data",
+      "level": 2
+    },
+    {
+      "id": 38,
+      "term": "static",
+      "gloss": "靜態成員",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 39,
+      "term": "readonly",
+      "gloss": "唯讀屬性",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 40,
+      "term": "declare",
+      "gloss": "設定執行指令",
+      "category": "core",
+      "level": 2
+    }
+  ]
+}

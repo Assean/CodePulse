@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "track_id": "python",
+    "name": "Python",
+    "full_name": "Python 常用語法",
+    "track_type": "code",
+    "version": "1.0.0",
+    "updated_at": "2026-12-28"
+  },
+  "items": [
+    {
+      "id": 1,
+      "term": "def",
+      "gloss": "定義函式",
+      "category": "func",
+      "level": 1
+    },
+    {
+      "id": 2,
+      "term": "return",
+      "gloss": "回傳函式值",
+      "category": "func",
+      "level": 1
+    },
+    {
+      "id": 3,
+      "term": "elif",
+      "gloss": "否則如果",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 4,
+      "term": "else",
+      "gloss": "否則執行",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 5,
+      "term": "while",
+      "gloss": "條件迴圈",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 6,
+      "term": "for",
+      "gloss": "走訪序列",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 7,
+      "term": "break",
+      "gloss": "中斷迴圈",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 8,
+      "term": "continue",
+      "gloss": "跳到下一輪",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 9,
+      "term": "pass",
+      "gloss": "空操作佔位",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 10,
+      "term": "import",
+      "gloss": "匯入模組",
+      "category": "module",
+      "level": 1
+    },
+    {
+      "id": 11,
+      "term": "from",
+      "gloss": "指定來源匯入",
+      "category": "module",
+      "level": 1
+    },
+    {
+      "id": 12,
+      "term": "as",
+      "gloss": "指定別名",
+      "category": "module",
+      "level": 1
+    },
+    {
+      "id": 13,
+      "term": "try",
+      "gloss": "嘗試執行",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 14,
+      "term": "except",
+      "gloss": "捕捉例外",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 15,
+      "term": "finally",
+      "gloss": "必定收尾執行",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 16,
+      "term": "raise",
+      "gloss": "主動拋出例外",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 17,
+      "term": "with",
+      "gloss": "安全管理資源",
+      "category": "context",
+      "level": 2
+    },
+    {
+      "id": 18,
+      "term": "lambda",
+      "gloss": "匿名函式",
+      "category": "func",
+      "level": 2
+    },
+    {
+      "id": 19,
+      "term": "yield",
+      "gloss": "產生器輸出",
+      "category": "func",
+      "level": 3
+    },
+    {
+      "id": 20,
+      "term": "class",
+      "gloss": "定義類別",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 21,
+      "term": "self",
+      "gloss": "指向實體本身",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 22,
+      "term": "None",
+      "gloss": "空值物件",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 23,
+      "term": "True",
+      "gloss": "布林真值",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 24,
+      "term": "False",
+      "gloss": "布林假值",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 25,
+      "term": "print",
+      "gloss": "輸出到終端",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 26,
+      "term": "input",
+      "gloss": "讀取輸入字串",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 27,
+      "term": "range",
+      "gloss": "產生數字序列",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 28,
+      "term": "len",
+      "gloss": "取得長度",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 29,
+      "term": "list",
+      "gloss": "串列型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 30,
+      "term": "dict",
+      "gloss": "字典鍵值對",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 31,
+      "term": "tuple",
+      "gloss": "不可變元組",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 32,
+      "term": "set",
+      "gloss": "不重複集合",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 33,
+      "term": "append",
+      "gloss": "串列尾端新增",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 34,
+      "term": "split",
+      "gloss": "切割字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 35,
+      "term": "strip",
+      "gloss": "去除頭尾空白",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 36,
+      "term": "enumerate",
+      "gloss": "同時取索引值",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 37,
+      "term": "zip",
+      "gloss": "並行配對序列",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 38,
+      "term": "sorted",
+      "gloss": "回傳排序結果",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 39,
+      "term": "async",
+      "gloss": "宣告非同步",
+      "category": "async",
+      "level": 3
+    },
+    {
+      "id": 40,
+      "term": "await",
+      "gloss": "等待非同步",
+      "category": "async",
+      "level": 3
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "track_id": "en_7000",
+    "name": "英文 7000",
+    "full_name": "英文進階 7000 單",
+    "track_type": "vocab",
+    "version": "1.0.0",
+    "updated_at": "2026-12-28"
+  },
+  "items": [
+    {
+      "id": 1,
+      "term": "abandon",
+      "gloss": "放棄、遺棄",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 2,
+      "term": "abstract",
+      "gloss": "抽象的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 3,
+      "term": "accurate",
+      "gloss": "準確的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 4,
+      "term": "achieve",
+      "gloss": "達成",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 5,
+      "term": "acquire",
+      "gloss": "取得、習得",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 6,
+      "term": "adequate",
+      "gloss": "充足的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 7,
+      "term": "analyze",
+      "gloss": "分析",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 8,
+      "term": "apparent",
+      "gloss": "明顯的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 9,
+      "term": "approach",
+      "gloss": "方法、接近",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 10,
+      "term": "benefit",
+      "gloss": "益處、好處",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 11,
+      "term": "capable",
+      "gloss": "有能力的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 12,
+      "term": "combine",
+      "gloss": "結合",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 13,
+      "term": "complex",
+      "gloss": "複雜的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 14,
+      "term": "concept",
+      "gloss": "概念",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 15,
+      "term": "conduct",
+      "gloss": "執行、行為",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 16,
+      "term": "confirm",
+      "gloss": "確認",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 17,
+      "term": "consider",
+      "gloss": "考慮",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 18,
+      "term": "constant",
+      "gloss": "持續的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 19,
+      "term": "context",
+      "gloss": "上下文、脈絡",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 20,
+      "term": "crucial",
+      "gloss": "關鍵的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 21,
+      "term": "decline",
+      "gloss": "下降、婉拒",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 22,
+      "term": "define",
+      "gloss": "定義",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 23,
+      "term": "efficient",
+      "gloss": "有效率的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 24,
+      "term": "enhance",
+      "gloss": "提升、強化",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 25,
+      "term": "ensure",
+      "gloss": "確保",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 26,
+      "term": "evaluate",
+      "gloss": "評估",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 27,
+      "term": "evidence",
+      "gloss": "證據",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 28,
+      "term": "flexible",
+      "gloss": "彈性的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 29,
+      "term": "generate",
+      "gloss": "產生",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 30,
+      "term": "impact",
+      "gloss": "影響、衝擊",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 31,
+      "term": "indicate",
+      "gloss": "指出、顯示",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 32,
+      "term": "maintain",
+      "gloss": "維持",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 33,
+      "term": "measure",
+      "gloss": "測量、措施",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 34,
+      "term": "observe",
+      "gloss": "觀察",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 35,
+      "term": "obvious",
+      "gloss": "顯而易見的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 36,
+      "term": "potential",
+      "gloss": "潛力、潛在的",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 37,
+      "term": "preserve",
+      "gloss": "保存、保護",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 38,
+      "term": "priority",
+      "gloss": "優先順序",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 39,
+      "term": "process",
+      "gloss": "過程、處理",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 40,
+      "term": "reliable",
+      "gloss": "可靠的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 41,
+      "term": "resolve",
+      "gloss": "解決",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 42,
+      "term": "response",
+      "gloss": "回應",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 43,
+      "term": "significant",
+      "gloss": "顯著的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 44,
+      "term": "strategy",
+      "gloss": "策略",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 45,
+      "term": "transfer",
+      "gloss": "轉移、傳送",
+      "category": "verb",
+      "level": 2
+    }
+  ]
+}

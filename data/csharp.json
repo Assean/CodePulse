@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "track_id": "csharp",
+    "name": "C#",
+    "full_name": "C# 常用語法",
+    "track_type": "code",
+    "version": "1.0.0",
+    "updated_at": "2026-12-28"
+  },
+  "items": [
+    {
+      "id": 1,
+      "term": "using",
+      "gloss": "引用命名空間",
+      "category": "module",
+      "level": 1
+    },
+    {
+      "id": 2,
+      "term": "namespace",
+      "gloss": "命名空間區塊",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 3,
+      "term": "class",
+      "gloss": "定義類別",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 4,
+      "term": "struct",
+      "gloss": "實值結構",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 5,
+      "term": "record",
+      "gloss": "資料紀錄型別",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 6,
+      "term": "interface",
+      "gloss": "定義介面",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 7,
+      "term": "public",
+      "gloss": "公開修飾詞",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 8,
+      "term": "private",
+      "gloss": "私有修飾詞",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 9,
+      "term": "protected",
+      "gloss": "保護修飾詞",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 10,
+      "term": "internal",
+      "gloss": "組件內可見",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 11,
+      "term": "static",
+      "gloss": "靜態成員",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 12,
+      "term": "readonly",
+      "gloss": "唯讀欄位",
+      "category": "modifier",
+      "level": 2
+    },
+    {
+      "id": 13,
+      "term": "const",
+      "gloss": "編譯期常數",
+      "category": "modifier",
+      "level": 1
+    },
+    {
+      "id": 14,
+      "term": "void",
+      "gloss": "無回傳值",
+      "category": "func",
+      "level": 1
+    },
+    {
+      "id": 15,
+      "term": "return",
+      "gloss": "回傳結果",
+      "category": "func",
+      "level": 1
+    },
+    {
+      "id": 16,
+      "term": "async",
+      "gloss": "非同步方法",
+      "category": "async",
+      "level": 2
+    },
+    {
+      "id": 17,
+      "term": "await",
+      "gloss": "等待工作完成",
+      "category": "async",
+      "level": 2
+    },
+    {
+      "id": 18,
+      "term": "Task",
+      "gloss": "非同步工作",
+      "category": "async",
+      "level": 2
+    },
+    {
+      "id": 19,
+      "term": "foreach",
+      "gloss": "遍歷集合",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 20,
+      "term": "switch",
+      "gloss": "多分支切換",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 21,
+      "term": "while",
+      "gloss": "條件迴圈",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 22,
+      "term": "break",
+      "gloss": "跳出區塊",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 23,
+      "term": "continue",
+      "gloss": "繼續下一輪",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 24,
+      "term": "try",
+      "gloss": "嘗試執行",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 25,
+      "term": "catch",
+      "gloss": "捕捉例外",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 26,
+      "term": "finally",
+      "gloss": "最終執行",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 27,
+      "term": "throw",
+      "gloss": "拋出例外",
+      "category": "exception",
+      "level": 2
+    },
+    {
+      "id": 28,
+      "term": "var",
+      "gloss": "自動推斷型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 29,
+      "term": "string",
+      "gloss": "字串型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 30,
+      "term": "bool",
+      "gloss": "布林型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 31,
+      "term": "List",
+      "gloss": "泛型串列",
+      "category": "collection",
+      "level": 1
+    },
+    {
+      "id": 32,
+      "term": "Dictionary",
+      "gloss": "鍵值字典",
+      "category": "collection",
+      "level": 2
+    },
+    {
+      "id": 33,
+      "term": "Where",
+      "gloss": "LINQ 條件篩選",
+      "category": "linq",
+      "level": 2
+    },
+    {
+      "id": 34,
+      "term": "Select",
+      "gloss": "LINQ 轉換投影",
+      "category": "linq",
+      "level": 2
+    },
+    {
+      "id": 35,
+      "term": "OrderBy",
+      "gloss": "LINQ 升冪排序",
+      "category": "linq",
+      "level": 2
+    },
+    {
+      "id": 36,
+      "term": "FirstOrDefault",
+      "gloss": "取首筆或預設",
+      "category": "linq",
+      "level": 3
+    },
+    {
+      "id": 37,
+      "term": "override",
+      "gloss": "覆寫父類方法",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 38,
+      "term": "virtual",
+      "gloss": "允許子類覆寫",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 39,
+      "term": "abstract",
+      "gloss": "抽象類別方法",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 40,
+      "term": "sealed",
+      "gloss": "禁止再繼承",
+      "category": "oop",
+      "level": 3
+    }
+  ]
+}

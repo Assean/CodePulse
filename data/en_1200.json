@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "track_id": "en_1200",
+    "name": "英文 1200",
+    "full_name": "英文基礎 1200 單",
+    "track_type": "vocab",
+    "version": "1.0.0",
+    "updated_at": "2026-12-28"
+  },
+  "items": [
+    {
+      "id": 1,
+      "term": "ability",
+      "gloss": "能力",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 2,
+      "term": "accept",
+      "gloss": "接受",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 3,
+      "term": "across",
+      "gloss": "橫越、對面",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 4,
+      "term": "action",
+      "gloss": "行動",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 5,
+      "term": "advice",
+      "gloss": "建議",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 6,
+      "term": "afraid",
+      "gloss": "害怕的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 7,
+      "term": "agree",
+      "gloss": "同意",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 8,
+      "term": "almost",
+      "gloss": "幾乎",
+      "category": "adv",
+      "level": 1
+    },
+    {
+      "id": 9,
+      "term": "always",
+      "gloss": "總是",
+      "category": "adv",
+      "level": 1
+    },
+    {
+      "id": 10,
+      "term": "answer",
+      "gloss": "回答、答案",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 11,
+      "term": "arrive",
+      "gloss": "抵達",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 12,
+      "term": "autumn",
+      "gloss": "秋天",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 13,
+      "term": "become",
+      "gloss": "變成",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 14,
+      "term": "before",
+      "gloss": "在……之前",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 15,
+      "term": "believe",
+      "gloss": "相信",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 16,
+      "term": "bright",
+      "gloss": "明亮的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 17,
+      "term": "change",
+      "gloss": "改變",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 18,
+      "term": "choose",
+      "gloss": "選擇",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 19,
+      "term": "common",
+      "gloss": "常見的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 20,
+      "term": "create",
+      "gloss": "創造",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 21,
+      "term": "decide",
+      "gloss": "決定",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 22,
+      "term": "dream",
+      "gloss": "夢想",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 23,
+      "term": "during",
+      "gloss": "在……期間",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 24,
+      "term": "energy",
+      "gloss": "能量",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 25,
+      "term": "enough",
+      "gloss": "足夠的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 26,
+      "term": "future",
+      "gloss": "未來",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 27,
+      "term": "habit",
+      "gloss": "習慣",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 28,
+      "term": "health",
+      "gloss": "健康",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 29,
+      "term": "honest",
+      "gloss": "誠實的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 30,
+      "term": "island",
+      "gloss": "島嶼",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 31,
+      "term": "lesson",
+      "gloss": "課程、教訓",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 32,
+      "term": "listen",
+      "gloss": "聆聽",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 33,
+      "term": "market",
+      "gloss": "市場",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 34,
+      "term": "moment",
+      "gloss": "時刻、片刻",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 35,
+      "term": "nature",
+      "gloss": "大自然",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 36,
+      "term": "notice",
+      "gloss": "注意到",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 37,
+      "term": "office",
+      "gloss": "辦公室",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 38,
+      "term": "planet",
+      "gloss": "行星",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 39,
+      "term": "reason",
+      "gloss": "原因、理由",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 40,
+      "term": "remember",
+      "gloss": "記得",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 41,
+      "term": "simple",
+      "gloss": "簡單的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 42,
+      "term": "strong",
+      "gloss": "強壯的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 43,
+      "term": "travel",
+      "gloss": "旅行",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 44,
+      "term": "useful",
+      "gloss": "有用的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 45,
+      "term": "window",
+      "gloss": "窗戶",
+      "category": "noun",
+      "level": 1
+    }
+  ]
+}

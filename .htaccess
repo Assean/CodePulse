@@ -1,0 +1,41 @@
+# CodePulse Apache / InfinityFree 設定
+
+# 啟用 UTF-8 預設編碼
+AddDefaultCharset UTF-8
+
+# 禁止瀏覽目錄清單
+Options -Indexes
+
+# 禁止外部直接存取敏感資料夾（預留給 Phase 2~4）
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(includes|scripts|sql)(/|$) - [F,L,NC]
+</IfModule>
+
+# 保護設定檔與隱藏檔
+<FilesMatch "^(\.htaccess|\.gitignore|config\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Gzip 壓縮（降低流量並加速 JSON 載入）
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# 靜態資源與 JSON 題庫長效快取（降低 InfinityFree 每日 Hits 消耗）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/json "access plus 1 day"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
