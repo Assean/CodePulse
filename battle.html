@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>即時好友對戰 — CodePulse</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body class="bg-aura flex flex-col min-h-screen">
+
+  <header class="w-full border-b border-slate-800/80 bg-[#0F172A]/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <img src="./assets/img/logo.svg" alt="CodePulse" class="w-9 h-9" />
+        <span class="font-mono-code font-bold text-lg text-[#E2E8F0]">Code<span class="text-[#22D3EE]">Pulse</span></span>
+      </a>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">練習</a>
+        <a href="./battle.html" class="px-3 py-1.5 rounded-xl bg-[#22D3EE] text-[#0F172A] font-bold">對戰</a>
+        <a href="./leaderboard.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">排行榜</a>
+        <a href="./profile.html" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#263449] text-[#94A3B8] hover:text-[#E2E8F0]">帳號</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-5">
+    <div id="battle-banner" class="hidden p-3.5 rounded-2xl text-sm border"></div>
+
+    <!-- Lobby View -->
+    <section id="view-lobby" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Create Room Card -->
+      <div class="bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 shadow-xl flex flex-col gap-4">
+        <div>
+          <h1 class="text-xl font-bold text-[#E2E8F0]">建立 1v1 即時對戰房</h1>
+          <p class="text-xs text-[#94A3B8] mt-1">系統將產生 6 碼房間代碼與 32-bit 同步隨機種子（Seed），確保雙方題目順序 100% 一致。</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5 text-sm">
+          <span class="text-xs text-[#94A3B8]">選擇對戰軌道</span>
+          <select id="create-track" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none">
+            <option value="php">PHP 常用語法</option>
+            <option value="python">Python 常用語法</option>
+            <option value="csharp">C# 常用語法</option>
+            <option value="en_1200">英文基礎 1200 單</option>
+            <option value="en_7000">英文進階 7000 單</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs text-[#94A3B8]">對戰模式</span>
+            <select id="create-mode" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] focus:border-[#22D3EE] outline-none">
+              <option value="words">字數競速（推薦）</option>
+              <option value="time">計時飆速</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs text-[#94A3B8]">規格</span>
+            <select id="create-value" class="px-3.5 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] font-mono-code focus:border-[#22D3EE] outline-none">
+              <option value="15">15</option>
+              <option value="30" selected>30</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="btn-create-room" type="button" class="mt-2 py-3 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-sm transition-colors">
+          建立對戰房間
+        </button>
+      </div>
+
+      <!-- Join Room Card -->
+      <div class="bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 shadow-xl flex flex-col gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#E2E8F0]">加入好友房間</h2>
+          <p class="text-xs text-[#94A3B8] mt-1">輸入好友分享的 6 碼房間代碼，或直接透過邀請連結自動帶入。</p>
+        </div>
+
+        <form id="form-join-room" class="flex flex-col gap-3 mt-auto">
+          <input id="join-code-input" type="text" maxlength="6" required placeholder="例如：A7K9M2" class="px-4 py-3 rounded-xl bg-[#0F172A] border border-slate-700 text-[#E2E8F0] font-mono-code text-xl tracking-[0.25em] uppercase text-center focus:border-[#22D3EE] outline-none" />
+          <button type="submit" class="py-3 rounded-xl bg-[#10B981] hover:bg-emerald-400 text-[#0F172A] font-bold text-sm transition-colors">
+            加入對戰
+          </button>
+        </form>
+
+        <div class="p-3 rounded-xl bg-[#0F172A]/70 border border-slate-700/50 text-xs text-[#94A3B8] flex items-center justify-between">
+          <span>即時連線狀態</span>
+          <span id="rt-status-pill" class="font-mono-code text-[#F59E0B]">檢查中...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waiting Room View -->
+    <section id="view-waiting" class="hidden bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs text-[#94A3B8]">房間代碼</span>
+          <div class="flex items-center gap-3 mt-0.5">
+            <span id="room-code-display" class="font-mono-code text-3xl sm:text-4xl font-bold tracking-[0.2em] text-[#22D3EE]">------</span>
+            <button id="btn-copy-link" type="button" class="px-3 py-1.5 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-[#E2E8F0] hover:border-[#22D3EE] transition-colors">複製邀請連結</button>
+          </div>
+        </div>
+        <div class="text-right text-xs font-mono-code text-[#94A3B8]">
+          <div id="room-spec-label">--</div>
+          <div id="room-seed-label" class="mt-0.5 text-[#64748B]">seed: --</div>
+        </div>
+      </div>
+
+      <div id="room-players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button id="btn-leave-room" type="button" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs sm:text-sm text-[#E2E8F0]">離開房間</button>
+        <div class="flex items-center gap-3">
+          <button id="btn-ready-toggle" type="button" class="px-5 py-2.5 rounded-xl bg-[#0F172A] border border-[#22D3EE]/50 text-[#22D3EE] font-semibold text-sm">我準備好了</button>
+          <button id="btn-start-match" type="button" class="hidden px-6 py-2.5 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-sm">開始比賽（3-2-1）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Battle View -->
+    <section id="view-playing" class="hidden flex flex-col gap-4">
+      <!-- Live Opponent Progress Bars -->
+      <div class="bg-[#1E293B] border border-slate-700/60 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#22D3EE]" id="me-label">你</span>
+            <span class="font-mono-code text-[#E2E8F0]" id="me-stats">0 WPM • 0 詞</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#0F172A] rounded-full overflow-hidden">
+            <div id="me-bar" class="h-full bg-[#22D3EE] progress-fill rounded-full" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#F59E0B]" id="opp-label">對手等待中...</span>
+            <span class="font-mono-code text-[#94A3B8]" id="opp-stats">0 WPM • 0 詞</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#0F172A] rounded-full overflow-hidden">
+            <div id="opp-bar" class="h-full bg-[#F59E0B] progress-fill rounded-full" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Arena -->
+      <div id="battle-stage" tabindex="0" class="relative w-full min-h-[260px] bg-[#1E293B] border border-slate-700/60 focus-within:border-[#22D3EE]/60 rounded-3xl px-6 sm:px-10 py-10 flex flex-col items-center justify-center shadow-xl cursor-text select-none">
+        <input id="battle-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" />
+
+        <!-- Countdown Overlay -->
+        <div id="countdown-overlay" class="hidden absolute inset-0 rounded-3xl bg-[#0F172A]/85 backdrop-blur-sm flex items-center justify-center z-20">
+          <span id="countdown-num" class="font-mono-code text-7xl sm:text-8xl font-bold text-[#22D3EE] drop-shadow-[0_0_24px_rgba(34,211,238,0.6)]">3</span>
+        </div>
+
+        <div class="absolute top-4 right-5 font-mono-code text-xs text-[#22D3EE]" id="battle-timer">--</div>
+        <div id="battle-word" class="flex items-center justify-center flex-wrap font-mono-code text-4xl sm:text-6xl font-bold tracking-wide min-h-[1.3em] text-center break-all"></div>
+        <div id="battle-gloss" class="mt-3 text-base sm:text-lg text-[#94A3B8]"></div>
+        <div id="battle-upcoming" class="mt-7 pt-4 border-t border-slate-700/40 w-full max-w-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono-code text-sm text-[#94A3B8]"></div>
+      </div>
+    </section>
+
+    <!-- Finished Comparison View -->
+    <section id="view-finished" class="hidden bg-[#1E293B] border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col gap-5">
+      <div>
+        <h2 class="text-2xl font-bold text-[#E2E8F0]">對戰結算</h2>
+        <p class="text-xs text-[#94A3B8] mt-1" id="finish-subtitle">--</p>
+      </div>
+      <div id="standings-list" class="flex flex-col gap-3"></div>
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+        <button id="btn-back-lobby" type="button" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm text-[#E2E8F0]">返回大廳</button>
+        <button id="btn-rematch" type="button" class="px-6 py-2.5 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-sm">再戰一局（新 Seed）</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/typing-engine.js"></script>
+  <script src="./assets/js/sound.js"></script>
+  <script src="./assets/js/realtime-adapter.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const Engine = window.CodePulseEngine;
+      const sound = new window.CodePulseSound();
+      const rt = new window.CodePulseRealtime();
+
+      let csrfToken = "";
+      let me = null;
+      let currentRoom = null;
+      let participants = [];
+      let isReady = false;
+      let oppReady = false;
+
+      const match = {
+        active: false,
+        deck: [],
+        idx: 0,
+        input: "",
+        startTime: 0,
+        elapsedMs: 0,
+        timerId: null,
+        totalKeystrokes: 0,
+        totalTypedChars: 0,
+        totalCorrectChars: 0,
+        completedWords: 0
+      };
+
+      const el = {
+        banner: document.getElementById("battle-banner"),
+        rtPill: document.getElementById("rt-status-pill"),
+        viewLobby: document.getElementById("view-lobby"),
+        viewWaiting: document.getElementById("view-waiting"),
+        viewPlaying: document.getElementById("view-playing"),
+        viewFinished: document.getElementById("view-finished"),
+        createTrack: document.getElementById("create-track"),
+        createMode: document.getElementById("create-mode"),
+        createValue: document.getElementById("create-value"),
+        joinInput: document.getElementById("join-code-input"),
+        roomCode: document.getElementById("room-code-display"),
+        roomSpec: document.getElementById("room-spec-label"),
+        roomSeed: document.getElementById("room-seed-label"),
+        roomPlayers: document.getElementById("room-players-list"),
+        btnReady: document.getElementById("btn-ready-toggle"),
+        btnStart: document.getElementById("btn-start-match"),
+        meLabel: document.getElementById("me-label"),
+        meStats: document.getElementById("me-stats"),
+        meBar: document.getElementById("me-bar"),
+        oppLabel: document.getElementById("opp-label"),
+        oppStats: document.getElementById("opp-stats"),
+        oppBar: document.getElementById("opp-bar"),
+        stage: document.getElementById("battle-stage"),
+        input: document.getElementById("battle-input"),
+        countdown: document.getElementById("countdown-overlay"),
+        countdownNum: document.getElementById("countdown-num"),
+        timer: document.getElementById("battle-timer"),
+        word: document.getElementById("battle-word"),
+        gloss: document.getElementById("battle-gloss"),
+        upcoming: document.getElementById("battle-upcoming"),
+        finishSub: document.getElementById("finish-subtitle"),
+        standings: document.getElementById("standings-list")
+      };
+
+      function showBanner(msg, type = "info") {
+        el.banner.textContent = msg;
+        el.banner.className = `p-3.5 rounded-2xl text-sm border ${
+          type === "error"
+            ? "bg-rose-500/15 border-rose-500/40 text-rose-300"
+            : type === "success"
+            ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
+            : "bg-cyan-500/10 border-cyan-500/30 text-cyan-200"
+        }`;
+        el.banner.classList.remove("hidden");
+      }
+
+      function showSection(name) {
+        ["viewLobby", "viewWaiting", "viewPlaying", "viewFinished"].forEach(k => {
+          el[k].classList.toggle("hidden", k !== name);
+        });
+      }
+
+      async function apiPost(url, payload) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": csrfToken
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "請求失敗");
+        return data;
+      }
+
+      function renderWaitingPlayers() {
+        el.roomPlayers.innerHTML = "";
+        participants.forEach(p => {
+          const isMe = me && Number(p.user_id) === Number(me.id);
+          const readyFlag = isMe ? isReady : oppReady;
+          const card = document.createElement("div");
+          card.className = "p-4 rounded-2xl bg-[#0F172A] border border-slate-700/60 flex items-center justify-between";
+          card.innerHTML = `
+            <div>
+              <div class="font-semibold text-[#E2E8F0]"></div>
+              <div class="text-xs font-mono-code text-[#94A3B8]">Lv ${Number(p.level || 1)} ${Number(p.user_id) === Number(currentRoom.host_user_id) ? "• 房主" : ""}</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${readyFlag ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}">
+              ${readyFlag ? "已就緒" : "準備中"}
+            </span>
+          `;
+          card.querySelector("div.font-semibold").textContent = p.display_name || "玩家";
+          el.roomPlayers.appendChild(card);
+        });
+
+        const amHost = me && currentRoom && Number(currentRoom.host_user_id) === Number(me.id);
+        el.btnStart.classList.toggle("hidden", !amHost);
+      }
+
+      function renderActiveWord() {
+        const item = match.deck[match.idx];
+        if (!item) return;
+        const term = item.term;
+        const typed = match.input;
+        el.word.innerHTML = "";
+        for (let i = 0; i < Math.max(term.length, typed.length); i++) {
+          if (i === typed.length) {
+            const c = document.createElement("span");
+            c.className = "caret-bar typing-active";
+            el.word.appendChild(c);
+          }
+          const sp = document.createElement("span");
+          if (i < typed.length) {
+            sp.textContent = i < term.length ? term[i] : typed[i];
+            sp.style.color = (i < term.length && typed[i] === term[i]) ? "#E2E8F0" : "#F43F5E";
+          } else {
+            sp.textContent = term[i];
+            sp.style.color = "#64748B";
+          }
+          el.word.appendChild(sp);
+        }
+        el.gloss.textContent = item.gloss;
+        el.upcoming.innerHTML = "";
+        for (let k = 1; k <= 6; k++) {
+          const next = match.deck[match.idx + k];
+          if (!next) break;
+          const sp = document.createElement("span");
+          sp.textContent = next.term;
+          sp.style.opacity = Math.max(0.28, 0.7 - k * 0.08).toFixed(2);
+          el.upcoming.appendChild(sp);
+        }
+      }
+
+      async function beginMatchSequence() {
+        if (!currentRoom) return;
+        showSection("viewPlaying");
+        el.meLabel.textContent = me ? me.display_name : "你";
+        el.meBar.style.width = "0%";
+        el.oppBar.style.width = "0%";
+
+        // 載入該軌道題庫並以 Seeded PRNG 產生 100% 一致順序
+        const res = await fetch(`./data/${currentRoom.track_id}.json`);
+        const bank = await res.json();
+        const count = currentRoom.mode === "words" ? currentRoom.mode_value : Math.max(150, currentRoom.mode_value * 3);
+        match.deck = Engine.buildWordDeck(bank.items, count, Number(currentRoom.seed));
+        match.idx = 0;
+        match.input = "";
+        match.totalKeystrokes = 0;
+        match.totalTypedChars = 0;
+        match.totalCorrectChars = 0;
+        match.completedWords = 0;
+        match.active = false;
+        el.input.value = "";
+        renderActiveWord();
+
+        // 3 - 2 - 1 countdown
+        el.countdown.classList.remove("hidden");
+        for (let c = 3; c >= 1; c--) {
+          el.countdownNum.textContent = String(c);
+          sound.playKey(false);
+          await new Promise(r => setTimeout(r, 850));
+        }
+        el.countdown.classList.add("hidden");
+        sound.playWordConfirm(true);
+
+        match.active = true;
+        match.startTime = performance.now();
+        el.input.focus({ preventScroll: true });
+
+        clearInterval(match.timerId);
+        match.timerId = setInterval(() => {
+          if (!match.active) return;
+          const elapsed = performance.now() - match.startTime;
+          if (currentRoom.mode === "time") {
+            const left = Math.max(0, currentRoom.mode_value - elapsed / 1000);
+            el.timer.textContent = `${Math.ceil(left)}s`;
+            if (elapsed >= currentRoom.mode_value * 1000) finishMatch(currentRoom.mode_value * 1000);
+          } else {
+            el.timer.textContent = `${(elapsed / 1000).toFixed(1)}s`;
+          }
+          broadcastProgress(false);
+        }, 120);
+      }
+
+      function broadcastProgress(force = false) {
+        if (!currentRoom || !me) return;
+        const elapsedMs = Math.max(100, performance.now() - match.startTime);
+        const { netWpm, acc } = Engine.calculateStats({
+          elapsedMs,
+          totalTypedChars: match.totalTypedChars,
+          totalCorrectChars: match.totalCorrectChars,
+          totalKeystrokes: match.totalKeystrokes
+        });
+        const pct = currentRoom.mode === "words"
+          ? Math.min(100, (match.completedWords / currentRoom.mode_value) * 100)
+          : Math.min(100, (elapsedMs / (currentRoom.mode_value * 1000)) * 100);
+
+        el.meBar.style.width = `${pct.toFixed(1)}%`;
+        el.meStats.textContent = `${Math.round(netWpm)} WPM • ${match.completedWords} 詞`;
+
+        rt.sendProgress({
+          userId: me.id,
+          name: me.display_name,
+          progress: Number(pct.toFixed(1)),
+          wpm: Math.round(netWpm),
+          acc: Math.round(acc),
+          words: match.completedWords,
+          done: !match.active
+        }, force);
+      }
+
+      async function finishMatch(forcedMs = null) {
+        if (!match.active) return;
+        match.active = false;
+        clearInterval(match.timerId);
+        match.elapsedMs = forcedMs !== null ? forcedMs : Math.max(200, performance.now() - match.startTime);
+
+        const stats = Engine.calculateStats({
+          elapsedMs: match.elapsedMs,
+          totalTypedChars: match.totalTypedChars,
+          totalCorrectChars: match.totalCorrectChars,
+          totalKeystrokes: match.totalKeystrokes
+        });
+
+        broadcastProgress(true);
+        sound.playPR();
+
+        try {
+          const data = await apiPost("./api/battle/finish.php", {
+            room_code: currentRoom.room_code,
+            wpm: Number(stats.netWpm.toFixed(2)),
+            accuracy: Number(stats.acc.toFixed(2)),
+            duration_ms: Math.round(match.elapsedMs)
+          });
+          rt.publishEvent("finish", { userId: me.id, standings: data.standings });
+          renderStandings(data.standings);
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+        showSection("viewFinished");
+      }
+
+      function renderStandings(rows) {
+        el.finishSub.textContent = `房間 ${currentRoom.room_code} • ${currentRoom.track_id} • ${currentRoom.mode === "words" ? `${currentRoom.mode_value} 詞` : `${currentRoom.mode_value}s`}`;
+        el.standings.innerHTML = "";
+        (rows || []).forEach(r => {
+          const div = document.createElement("div");
+          const badge = Number(r.placement) === 1 ? "🥇 第 1 名" : Number(r.placement) === 2 ? "🥈 第 2 名" : "進行中...";
+          div.className = `p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-2 ${
+            Number(r.placement) === 1 ? "bg-emerald-500/10 border-emerald-500/40" : "bg-[#0F172A] border-slate-700/60"
+          }`;
+          div.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-sm text-[#E2E8F0]">${badge}</span>
+              <span class="font-semibold text-[#E2E8F0]"></span>
+            </div>
+            <div class="font-mono-code text-sm flex items-center gap-4">
+              <span class="text-[#22D3EE] font-bold">${r.wpm !== null ? `${Number(r.wpm).toFixed(1)} WPM` : "--"}</span>
+              <span class="text-[#10B981]">${r.accuracy !== null ? `${Number(r.accuracy).toFixed(1)}%` : "--"}</span>
+              <span class="text-[#94A3B8]">${r.duration_ms !== null ? `${(Number(r.duration_ms) / 1000).toFixed(2)}s` : "--"}</span>
+            </div>
+          `;
+          div.querySelector("div:first-child span:nth-child(2)").textContent = r.display_name || "玩家";
+          el.standings.appendChild(div);
+        });
+      }
+
+      // Typing input handler
+      el.input.addEventListener("input", () => {
+        if (!match.active) { el.input.value = ""; return; }
+        const raw = el.input.value;
+        if (raw.endsWith(" ")) {
+          const typed = raw.slice(0, -1).replace(/\s+/g, "");
+          if (typed.length === 0) { el.input.value = ""; return; }
+          const target = match.deck[match.idx].term;
+          let okCount = 0;
+          for (let i = 0; i < Math.max(typed.length, target.length); i++) {
+            if (i < typed.length && i < target.length && typed[i] === target[i]) okCount++;
+          }
+          match.totalTypedChars += typed.length;
+          match.totalCorrectChars += okCount;
+          match.completedWords += 1;
+          sound.playWordConfirm(okCount === target.length && typed.length === target.length);
+          match.idx += 1;
+          match.input = "";
+          el.input.value = "";
+
+          if (currentRoom.mode === "words" && match.completedWords >= currentRoom.mode_value) {
+            finishMatch();
+            return;
+          }
+          renderActiveWord();
+          broadcastProgress(false);
+          return;
+        }
+        const clean = raw.replace(/\s+/g, "");
+        if (clean.length > match.input.length) {
+          match.totalKeystrokes += 1;
+          const item = match.deck[match.idx];
+          const ok = item && clean.length - 1 < item.term.length && clean[clean.length - 1] === item.term[clean.length - 1];
+          sound.playKey(!ok);
+        }
+        el.input.value = clean;
+        match.input = clean;
+        renderActiveWord();
+      });
+
+      el.stage.addEventListener("click", () => { if (match.active) el.input.focus(); });
+
+      // Mode spec update
+      el.createMode.addEventListener("change", () => {
+        const vals = el.createMode.value === "words" ? [15, 30, 50, 100] : [15, 30, 60, 120];
+        el.createValue.innerHTML = vals.map(v => `<option value="${v}" ${v === 30 ? "selected" : ""}>${v}${el.createMode.value === "time" ? "s" : ""}</option>`).join("");
+      });
+
+      // Enter waiting room helper
+      async function enterRoom(room, list) {
+        currentRoom = room;
+        participants = list || [];
+        isReady = false;
+        oppReady = false;
+        el.roomCode.textContent = room.room_code;
+        el.roomSpec.textContent = `${room.track_id} • ${room.mode === "words" ? `${room.mode_value} 詞` : `${room.mode_value}s`}`;
+        el.roomSeed.textContent = `seed: ${room.seed}`;
+        await rt.joinRoom(room.room_code);
+        renderWaitingPlayers();
+        showSection("viewWaiting");
+      }
+
+      document.getElementById("btn-create-room").addEventListener("click", async () => {
+        try {
+          const data = await apiPost("./api/battle/create.php", {
+            track_id: el.createTrack.value,
+            mode: el.createMode.value,
+            mode_value: Number(el.createValue.value)
+          });
+          await enterRoom(data.room, [{ user_id: me.id, display_name: me.display_name, level: me.level }]);
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      });
+
+      document.getElementById("form-join-room").addEventListener("submit", async e => {
+        e.preventDefault();
+        try {
+          const code = el.joinInput.value.trim().toUpperCase();
+          const data = await apiPost("./api/battle/join.php", { room_code: code });
+          await enterRoom(data.room, data.participants);
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      });
+
+      document.getElementById("btn-copy-link").addEventListener("click", () => {
+        if (!currentRoom) return;
+        const url = `${location.origin}${location.pathname}?room=${currentRoom.room_code}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showBanner("已複製邀請連結！", "success"));
+        } else {
+          showBanner(`邀請連結：${url}`, "info");
+        }
+      });
+
+      el.btnReady.addEventListener("click", () => {
+        isReady = !isReady;
+        el.btnReady.textContent = isReady ? "取消準備" : "我準備好了";
+        rt.publishEvent("ready", { userId: me ? me.id : 0, ready: isReady });
+        renderWaitingPlayers();
+      });
+
+      el.btnStart.addEventListener("click", () => {
+        rt.publishEvent("start", { seed: currentRoom.seed });
+        beginMatchSequence();
+      });
+
+      document.getElementById("btn-leave-room").addEventListener("click", () => {
+        currentRoom = null;
+        showSection("viewLobby");
+      });
+
+      document.getElementById("btn-back-lobby").addEventListener("click", () => showSection("viewLobby"));
+      document.getElementById("btn-rematch").addEventListener("click", async () => {
+        if (!currentRoom) return;
+        try {
+          const data = await apiPost("./api/battle/create.php", {
+            track_id: currentRoom.track_id,
+            mode: currentRoom.mode,
+            mode_value: currentRoom.mode_value
+          });
+          rt.publishEvent("rematch", { newRoomCode: data.room.room_code });
+          await enterRoom(data.room, [{ user_id: me.id, display_name: me.display_name, level: me.level }]);
+        } catch (err) {
+          showBanner(err.message, "error");
+        }
+      });
+
+      // Realtime event handlers
+      rt.onMessage("ready", d => {
+        if (!me || Number(d.userId) === Number(me.id)) return;
+        oppReady = Boolean(d.ready);
+        renderWaitingPlayers();
+      });
+      rt.onMessage("start", () => beginMatchSequence());
+      rt.onMessage("progress", d => {
+        if (!me || Number(d.userId) === Number(me.id)) return;
+        el.oppLabel.textContent = d.name || "對手";
+        el.oppBar.style.width = `${Math.min(100, Number(d.progress || 0))}%`;
+        el.oppStats.textContent = `${Number(d.wpm || 0)} WPM • ${Number(d.words || 0)} 詞`;
+      });
+      rt.onMessage("finish", d => {
+        if (d.standings) renderStandings(d.standings);
+      });
+      rt.onMessage("rematch", d => {
+        if (d.newRoomCode) {
+          showBanner(`對手已開啟新房間 ${d.newRoomCode}，點擊「加入對戰」即可再戰！`, "info");
+          el.joinInput.value = d.newRoomCode;
+        }
+      });
+
+      // Init
+      async function init() {
+        const params = new URLSearchParams(location.search);
+        const qRoom = params.get("room");
+        if (qRoom) el.joinInput.value = qRoom.toUpperCase().slice(0, 6);
+
+        try {
+          const res = await fetch("./api/auth/me.php");
+          const data = await res.json();
+          csrfToken = data.csrf_token || "";
+          if (!data.authenticated || !data.user) {
+            el.rtPill.textContent = "未登入";
+            showBanner("即時好友對戰需先登入帳號，請前往「帳號」頁面登入。", "info");
+            return;
+          }
+          me = data.user;
+          const conn = await rt.connect(csrfToken);
+          if (conn.connected) {
+            el.rtPill.textContent = "Ably 已連線";
+            el.rtPill.className = "font-mono-code text-[#10B981]";
+          } else {
+            el.rtPill.textContent = "未設 Ably Key";
+            el.rtPill.className = "font-mono-code text-[#F59E0B]";
+          }
+        } catch (err) {
+          el.rtPill.textContent = "離線 / 靜態模式";
+          showBanner("目前無法連線至 PHP 後端（即時對戰需在 XAMPP / InfinityFree 正式站執行）。", "info");
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
