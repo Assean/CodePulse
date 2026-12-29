@@ -224,3 +224,38 @@ function verifyGoogleIdToken(string $idToken, string $expectedClientId): ?array
 
     return $payload;
 }
+
+function getSiteMaintenanceState(): array
+{
+    $path = __DIR__ . '/../data/maintenance.json';
+    $default = ['mode' => 'normal', 'message' => '', 'eta' => '', 'updated_at' => null, 'updated_by' => null];
+    if (!is_file($path)) {
+        return $default;
+    }
+    $loaded = json_decode((string)file_get_contents($path), true);
+    if (!is_array($loaded)) {
+        return $default;
+    }
+    $mode = (string)($loaded['mode'] ?? 'normal');
+    if (!in_array($mode, ['normal', 'maintenance', 'updating', 'disabled'], true)) {
+        $mode = 'normal';
+    }
+    $loaded['mode'] = $mode;
+    return array_merge($default, $loaded);
+}
+
+function enforceSiteModeForApi(?array $user = null): void
+{
+    $state = getSiteMaintenanceState();
+    if ($state['mode'] === 'normal') {
+        return;
+    }
+    if ($user !== null && in_array((string)($user['role'] ?? ''), ['admin', 'super_admin'], true)) {
+        return;
+    }
+    jsonResponse([
+        'ok' => false,
+        'error' => '網站目前處於 ' . $state['mode'] . ' 模式，暫停受理請求',
+        'site_mode' => $state['mode'],
+    ], 503);
+}

@@ -1,0 +1,9 @@
+{
+  "typing_practice": { "name": "打字練習器", "desc": "五大軌道單字與語法練習核心", "enabled": true },
+  "realtime_battle": { "name": "1v1 即時對戰", "desc": "Ably 房間與同題種子對戰", "enabled": true },
+  "leaderboard": { "name": "全站排行榜", "desc": "Top 50 成績排行與 PR 紀錄", "enabled": true },
+  "announcements": { "name": "系統公告", "desc": "首頁頂部即時公告橫幅", "enabled": true },
+  "seasons": { "name": "賽季挑戰活動", "desc": "限時主題挑戰橫幅與活動管理", "enabled": true },
+  "feedback": { "name": "使用者回報", "desc": "題庫錯字、Bug 與功能建議回報單", "enabled": true },
+  "word_banks_editor": { "name": "題庫線上管理", "desc": "後台直接新增與刪除 JSON 題庫", "enabled": true }
+}

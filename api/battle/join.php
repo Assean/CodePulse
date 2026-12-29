@@ -9,6 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $user = requireAuth();
 verifyCsrf();
+enforceSiteModeForApi($user);
 $body = readJsonInput();
 
 $roomCode = strtoupper(trim((string)($body['room_code'] ?? '')));

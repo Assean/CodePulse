@@ -9,6 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $user = requireAuth();
 verifyCsrf();
+enforceSiteModeForApi($user);
 $body = readJsonInput();
 
 $trackId = trim((string)($body['track_id'] ?? 'php'));
