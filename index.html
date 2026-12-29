@@ -17,27 +17,13 @@
         radial-gradient(circle at 18% 72%, rgba(16, 185, 129, 0.09), transparent 40%),
         linear-gradient(180deg, #0B1220 0%, #0F172A 100%);
     }
-    .galaxy-stage {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.13), transparent 58%),
-        #0B1220;
-    }
-    #scene3d {
-      touch-action: none;
-      cursor: grab;
-    }
-    #scene3d:active {
-      cursor: grabbing;
-    }
     .glass-panel {
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.2);
     }
-    .view-pill.active {
+    .track-chip.active {
       background: rgba(34, 211, 238, 0.18);
       color: #22D3EE;
       border-color: rgba(34, 211, 238, 0.55);
@@ -53,7 +39,6 @@
     .flash-ok {
       animation: flashSuccess 0.55s ease-out;
     }
-    /* True collapse FAQ: zero padding on collapsed content */
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -83,7 +68,7 @@
         <img src="./assets/img/logo.svg" alt="CodePulse Logo" class="w-9 h-9" />
         <div class="flex items-center gap-2">
           <span class="font-mono-code font-bold text-lg sm:text-xl tracking-tight text-[#E2E8F0]">Code<span class="text-[#22D3EE]">Pulse</span></span>
-          <span class="hidden sm:inline-block text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">v1.2</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">v2.0</span>
         </div>
       </a>
 
@@ -107,21 +92,33 @@
       </div>
     </div>
 
-    <!-- Clean Hero Section (NO 3D orbit placed behind text) -->
+    <!-- Active Season Challenge Banner (from Phase 8 seasons API) -->
+    <div id="season-strip" class="hidden w-full bg-amber-500/10 border-b border-amber-500/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#F59E0B] text-[#0F172A] font-bold text-[11px]">限時賽季</span>
+          <span id="season-title" class="font-semibold text-[#E2E8F0]"></span>
+          <span id="season-desc" class="text-[#94A3B8]"></span>
+        </div>
+        <a id="season-link" href="./practice.html" class="text-[#F59E0B] hover:underline font-semibold whitespace-nowrap">參加挑戰 →</a>
+      </div>
+    </div>
+
+    <!-- Clean Hero Section -->
     <section class="hero-shell">
       <div class="pointer-events-none absolute inset-0 opacity-[0.05]" style="background-image: linear-gradient(rgba(34,211,238,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.8) 1px, transparent 1px); background-size: 48px 48px;"></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Left Copy -->
         <div class="lg:col-span-6 flex flex-col items-start gap-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-mono-code text-[#22D3EE]">
             <span class="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse"></span>
-            CodePulse v1.2 • 570 題完整題庫
+            CodePulse v2.0 • 570 題完整題庫
           </div>
 
           <h1 class="text-4xl sm:text-5xl xl:text-[3.3rem] font-extrabold tracking-tight text-[#E2E8F0] leading-[1.18]">
             邊敲邊記，<br />
-            探索你的<span class="text-[#22D3EE] sm:whitespace-nowrap">極速開發星系</span>
+            鍛鍊你的<span class="text-[#22D3EE] sm:whitespace-nowrap">極速開發手感</span>
           </h1>
 
           <p class="text-base sm:text-lg text-[#94A3B8] max-w-xl leading-relaxed">
@@ -160,12 +157,15 @@
               </div>
             </div>
 
+            <!-- Inline Track Switcher Pills -->
+            <div id="track-pills" class="flex flex-wrap gap-1.5 mb-3"></div>
+
             <div class="flex items-baseline justify-between gap-2">
               <h2 id="node-title" class="text-2xl font-bold text-[#E2E8F0]">PHP</h2>
               <span id="node-sub" class="text-xs font-mono-code text-[#94A3B8]">PHP 常用語法</span>
             </div>
 
-            <p id="node-desc" class="text-xs sm:text-sm text-[#94A3B8] mt-1.5 leading-relaxed">
+            <p id="node-desc" class="text-xs sm:text-sm text-[#94A3B8] mt-1 leading-relaxed">
               流程控制、陣列、字串處理、例外與 OOP 常用關鍵字。
             </p>
 
@@ -194,35 +194,12 @@
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-3">
-              <a href="#galaxy-section" class="text-[11px] text-[#94A3B8] hover:text-[#22D3EE] transition-colors">前往 3D 軌道星系 ↓</a>
+              <button type="button" id="btn-open-feedback" class="text-[11px] text-[#94A3B8] hover:text-[#22D3EE] transition-colors">回報問題 / 錯字</button>
               <a id="node-cta" href="./practice.html?track=php" class="px-4 py-2 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-xs transition-colors">
                 完整練習此軌道 →
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dedicated Unobstructed 3D Orbit Galaxy Section -->
-    <section id="galaxy-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 border-t border-slate-800/70">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0]">3D 軌道星系導覽</h2>
-          <p class="text-sm text-[#94A3B8] mt-1">拖曳旋轉星系，點擊任一節點即可切換上方試打軌道。</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-filter="all" class="view-pill active px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-medium text-[#94A3B8] bg-[#1E293B]/70 transition-all">全部軌道 (5)</button>
-          <button type="button" data-filter="code" class="view-pill px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-medium text-[#94A3B8] bg-[#1E293B]/70 transition-all">程式語法 (330)</button>
-          <button type="button" data-filter="vocab" class="view-pill px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-medium text-[#94A3B8] bg-[#1E293B]/70 transition-all">英文單字 (240)</button>
-          <button type="button" id="btn-toggle-orbit" class="px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-mono-code text-[#22D3EE] bg-[#1E293B]/70 hover:border-cyan-400/50 transition-all">旋轉中</button>
-        </div>
-      </div>
-
-      <div class="galaxy-stage rounded-3xl border border-slate-700/60 shadow-2xl shadow-black/30 h-[360px] sm:h-[430px] w-full">
-        <canvas id="scene3d" class="w-full h-full block" aria-label="CodePulse 3D 軌道星系互動視圖"></canvas>
-        <div class="pointer-events-none absolute bottom-3 left-4 text-[11px] font-mono-code text-[#64748B] bg-[#0F172A]/75 px-2.5 py-1 rounded-lg border border-slate-800/80">
-          左鍵拖曳旋轉 • 點擊節點切換軌道
         </div>
       </div>
     </section>
@@ -372,6 +349,39 @@
     </section>
   </main>
 
+  <!-- Feedback Modal (connected to Phase 8 feedback_tickets API) -->
+  <div id="fb-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#1E293B] border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-[#E2E8F0]">問題與錯字回報</h3>
+        <button type="button" id="fb-close" class="text-[#94A3B8] hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form id="fb-form" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="fb-cat" class="rounded-xl bg-[#0F172A] border border-slate-700 px-3 py-2 text-[#E2E8F0]">
+            <option value="bank_typo">題庫錯字/釋義</option>
+            <option value="bug">系統 Bug</option>
+            <option value="feature">功能建議</option>
+            <option value="other">其他</option>
+          </select>
+          <select id="fb-track" class="rounded-xl bg-[#0F172A] border border-slate-700 px-3 py-2 text-[#E2E8F0]">
+            <option value="">不指定軌道</option>
+            <option value="php">PHP</option>
+            <option value="python">Python</option>
+            <option value="csharp">C#</option>
+            <option value="en_1200">英文 1200</option>
+            <option value="en_7000">英文 7000</option>
+          </select>
+        </div>
+        <input id="fb-email" type="email" placeholder="聯絡 Email（選填）" class="w-full rounded-xl bg-[#0F172A] border border-slate-700 px-3 py-2 text-[#E2E8F0]" />
+        <input id="fb-subject" required maxlength="120" placeholder="簡短主旨（例如：foreach 釋義建議）" class="w-full rounded-xl bg-[#0F172A] border border-slate-700 px-3 py-2 text-[#E2E8F0]" />
+        <textarea id="fb-message" required rows="3" maxlength="2000" placeholder="請描述問題或建議內容..." class="w-full rounded-xl bg-[#0F172A] border border-slate-700 px-3 py-2 text-[#E2E8F0]"></textarea>
+        <div id="fb-msg" class="text-xs hidden"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold">送出回報</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Footer with clickable seanweb.gt.tc link -->
   <footer class="w-full border-t border-slate-800/80 bg-[#0F172A]/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#64748B]">
@@ -390,7 +400,6 @@
     (() => {
       "use strict";
 
-      // ---------- Track metadata & sample decks ----------
       const trackNodes = [
         {
           id: "php", label: "PHP", full: "PHP 常用語法", type: "code", count: 110, color: "#22D3EE",
@@ -400,8 +409,7 @@
             { term: "function", gloss: "宣告函式" },
             { term: "interface", gloss: "定義介面" },
             { term: "namespace", gloss: "命名空間" }
-          ],
-          lon: 0.0, lat: 0.35
+          ]
         },
         {
           id: "python", label: "Python", full: "Python 常用語法", type: "code", count: 110, color: "#38BDF8",
@@ -411,8 +419,7 @@
             { term: "lambda", gloss: "匿名函式" },
             { term: "import", gloss: "匯入模組" },
             { term: "yield", gloss: "產生器回傳" }
-          ],
-          lon: 1.25, lat: -0.25
+          ]
         },
         {
           id: "csharp", label: "C#", full: "C# 常用語法", type: "code", count: 110, color: "#818CF8",
@@ -422,8 +429,7 @@
             { term: "async", gloss: "非同步方法" },
             { term: "override", gloss: "覆寫成員" },
             { term: "Where", gloss: "LINQ 條件篩選" }
-          ],
-          lon: 2.55, lat: 0.42
+          ]
         },
         {
           id: "en_1200", label: "英文 1200", full: "英文基礎 1200 單", type: "vocab", count: 120, color: "#10B981",
@@ -433,8 +439,7 @@
             { term: "bridge", gloss: "橋樑" },
             { term: "clever", gloss: "聰明的" },
             { term: "effort", gloss: "努力" }
-          ],
-          lon: 3.9, lat: -0.35
+          ]
         },
         {
           id: "en_7000", label: "英文 7000", full: "英文進階 7000 單", type: "vocab", count: 120, color: "#F59E0B",
@@ -444,12 +449,10 @@
             { term: "accurate", gloss: "準確的" },
             { term: "optimize", gloss: "最佳化" },
             { term: "resilient", gloss: "有韌性的" }
-          ],
-          lon: 5.1, lat: 0.18
+          ]
         }
       ];
 
-      // ---------- Tiny Web Audio click SFX ----------
       let sfxEnabled = true;
       let audioCtx = null;
       function playKeySound(ok = true) {
@@ -471,7 +474,7 @@
         } catch (_) {}
       }
 
-      // ---------- DOM refs ----------
+      const elTrackPills = document.getElementById("track-pills");
       const elBadge = document.getElementById("node-badge");
       const elModeStatus = document.getElementById("mode-status");
       const elBtnAuto = document.getElementById("btn-auto-demo");
@@ -497,15 +500,29 @@
       let correctTotal = 0;
       let errorTotal = 0;
       let combo = 0;
-      let selectedId = currentTrack.id;
-      let activeFilter = "all";
-      let autoOrbit = true;
 
-      // Auto-demo typing state
       let autoDemo = true;
       let autoTimer = null;
       let autoCharIdx = 0;
       let autoWordsDone = 0;
+
+      function renderTrackPills() {
+        elTrackPills.innerHTML = "";
+        trackNodes.forEach(t => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = t.label;
+          btn.className = `track-chip px-2.5 py-1 rounded-lg border border-slate-700/70 text-[11px] font-mono-code text-[#94A3B8] hover:text-[#E2E8F0] transition-all ${t.id === currentTrack.id ? "active" : ""}`;
+          btn.addEventListener("click", () => {
+            selectNode(t, false);
+            if (autoDemo) {
+              if (autoTimer) clearTimeout(autoTimer);
+              autoTimer = setTimeout(stepAutoDemo, 320);
+            }
+          });
+          elTrackPills.appendChild(btn);
+        });
+      }
 
       function updateModeUI() {
         if (autoDemo) {
@@ -561,16 +578,15 @@
         elBox.classList.add("flash-ok");
       }
 
-      function selectNode(node, resetDemoStats = false) {
+      function selectNode(node, resetStats = false) {
         const idx = trackNodes.findIndex(t => t.id === node.id);
         if (idx >= 0) trackIdx = idx;
         currentTrack = node;
-        selectedId = node.id;
         wordIdx = 0;
         autoCharIdx = 0;
         autoWordsDone = 0;
         elInput.value = "";
-        if (resetDemoStats) {
+        if (resetStats) {
           startTime = 0;
           correctTotal = 0;
           errorTotal = 0;
@@ -587,15 +603,13 @@
         elSub.textContent = node.full;
         elDesc.textContent = node.desc;
         elCta.href = `./practice.html?track=${encodeURIComponent(node.id)}`;
+        renderTrackPills();
         renderSandboxWord("");
       }
 
       function stopAutoDemo() {
         autoDemo = false;
-        if (autoTimer) {
-          clearTimeout(autoTimer);
-          autoTimer = null;
-        }
+        if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
         updateModeUI();
       }
 
@@ -616,15 +630,12 @@
           autoWordsDone++;
           autoCharIdx = 0;
           if (autoWordsDone >= 2) {
-            // Switch to next language/track automatically after 2 words
             autoTimer = setTimeout(() => {
               if (!autoDemo) return;
-              const nextIdx = (trackIdx + 1) % trackNodes.length;
-              selectNode(trackNodes[nextIdx], false);
+              selectNode(trackNodes[(trackIdx + 1) % trackNodes.length], false);
               autoTimer = setTimeout(stepAutoDemo, 420);
             }, 950);
           } else {
-            // Switch to next syntax/word in same track
             autoTimer = setTimeout(() => {
               if (!autoDemo) return;
               wordIdx = (wordIdx + 1) % currentTrack.words.length;
@@ -648,17 +659,11 @@
       selectNode(trackNodes[0], true);
       startAutoDemo();
 
-      // Switch to manual typing immediately when user clicks/focuses box
       elBox.addEventListener("click", () => {
         if (autoDemo) {
           stopAutoDemo();
-          startTime = 0;
-          correctTotal = 0;
-          errorTotal = 0;
-          combo = 0;
-          elWpm.textContent = "0";
-          elAcc.textContent = "100%";
-          elCombo.textContent = "0";
+          startTime = 0; correctTotal = 0; errorTotal = 0; combo = 0;
+          elWpm.textContent = "0"; elAcc.textContent = "100%"; elCombo.textContent = "0";
           elInput.value = "";
           renderSandboxWord("");
         }
@@ -672,28 +677,19 @@
         const cur = currentTrack.words[wordIdx];
         const val = elInput.value;
         if (!startTime && val.length > 0) startTime = Date.now();
-
         if (val.endsWith(" ")) {
           wordIdx = (wordIdx + 1) % currentTrack.words.length;
           elInput.value = "";
           renderSandboxWord("");
           return;
         }
-
         const i = val.length - 1;
         if (i >= 0 && i < cur.term.length) {
           const isOk = val[i] === cur.term[i];
           playKeySound(isOk);
-          if (isOk) {
-            correctTotal++;
-            combo++;
-          } else {
-            errorTotal++;
-            combo = 0;
-          }
+          if (isOk) { correctTotal++; combo++; } else { errorTotal++; combo = 0; }
           updateTelemetry();
         }
-
         if (val.length >= cur.term.length) {
           if (val === cur.term) {
             setTimeout(() => {
@@ -709,18 +705,11 @@
         renderSandboxWord();
       });
 
-      elBtnAuto.addEventListener("click", () => {
-        if (autoDemo) stopAutoDemo();
-        else startAutoDemo();
-      });
-
+      elBtnAuto.addEventListener("click", () => { if (autoDemo) stopAutoDemo(); else startAutoDemo(); });
       elBtnSfx.addEventListener("click", () => {
         sfxEnabled = !sfxEnabled;
         elBtnSfx.textContent = sfxEnabled ? "音效開" : "音效關";
-        elBtnSfx.classList.toggle("text-[#94A3B8]", sfxEnabled);
-        elBtnSfx.classList.toggle("text-[#64748B]", !sfxEnabled);
       });
-
       elBtnNext.addEventListener("click", () => {
         if (autoDemo) {
           if (autoTimer) clearTimeout(autoTimer);
@@ -736,7 +725,7 @@
         }
       });
 
-      // FAQ Accordion (fully collapses to title only)
+      // FAQ Accordion
       document.querySelectorAll(".faq-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = btn.closest(".faq-item");
@@ -746,254 +735,40 @@
         });
       });
 
-      // 3D Filter pills
-      document.querySelectorAll(".view-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".view-pill").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeFilter = btn.dataset.filter;
-          const visible = trackNodes.filter(n => activeFilter === "all" || n.type === activeFilter);
-          if (visible.length && !visible.some(n => n.id === selectedId)) {
-            selectNode(visible[0], false);
-          }
-        });
-      });
-
-      const btnOrbit = document.getElementById("btn-toggle-orbit");
-      btnOrbit.addEventListener("click", () => {
-        autoOrbit = !autoOrbit;
-        btnOrbit.textContent = autoOrbit ? "旋轉中" : "已暫停";
-      });
-
-      // ---------- Pure Canvas 3D Projection Engine (Dedicated Stage) ----------
-      const canvas = document.getElementById("scene3d");
-      const ctx = canvas.getContext("2d");
-
-      let width = 0, height = 0, dpr = 1;
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = canvas.clientWidth;
-        height = canvas.clientHeight;
-        canvas.width = Math.max(1, Math.floor(width * dpr));
-        canvas.height = Math.max(1, Math.floor(height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      const sphereDots = [];
-      const dotCount = 170;
-      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-      for (let i = 0; i < dotCount; i++) {
-        const y = 1 - (i / (dotCount - 1)) * 2;
-        const r = Math.sqrt(Math.max(0, 1 - y * y));
-        const theta = goldenAngle * i;
-        sphereDots.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
-      }
-
-      trackNodes.forEach(n => {
-        const radius = 1.24;
-        n.bx = Math.cos(n.lat) * Math.cos(n.lon) * radius;
-        n.by = Math.sin(n.lat) * radius;
-        n.bz = Math.cos(n.lat) * Math.sin(n.lon) * radius;
-      });
-
-      let rotY = -0.45, rotX = 0.22;
-      let velY = 0, velX = 0;
-      let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
-      let projectedNodes = [];
-
-      function rotatePoint(x, y, z, rx, ry) {
-        const cosY = Math.cos(ry), sinY = Math.sin(ry);
-        const x1 = x * cosY - z * sinY;
-        const z1 = x * sinY + z * cosY;
-        const cosX = Math.cos(rx), sinX = Math.sin(rx);
-        const y2 = y * cosX - z1 * sinX;
-        const z2 = y * sinX + z1 * cosX;
-        return { x: x1, y: y2, z: z2 };
-      }
-
-      function pointerPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      }
-
-      canvas.addEventListener("pointerdown", e => {
-        dragging = true;
-        const p = pointerPos(e);
-        lastX = downX = p.x;
-        lastY = downY = p.y;
-        canvas.setPointerCapture(e.pointerId);
-      });
-
-      canvas.addEventListener("pointermove", e => {
-        const p = pointerPos(e);
-        if (dragging) {
-          const dx = p.x - lastX;
-          const dy = p.y - lastY;
-          velY = dx * 0.0065;
-          velX = dy * 0.0055;
-          rotY += velY;
-          rotX = Math.max(-1.0, Math.min(1.0, rotX + velX));
-          lastX = p.x;
-          lastY = p.y;
-        } else {
-          const hit = projectedNodes.find(pn => pn.visible && Math.hypot(p.x - pn.sx, p.y - pn.sy) < pn.hitR);
-          canvas.style.cursor = hit ? "pointer" : "grab";
+      // Feedback modal
+      const fbModal = document.getElementById("fb-modal");
+      const fbMsg = document.getElementById("fb-msg");
+      document.getElementById("btn-open-feedback").addEventListener("click", () => fbModal.classList.remove("hidden"));
+      document.getElementById("fb-close").addEventListener("click", () => fbModal.classList.add("hidden"));
+      fbModal.addEventListener("click", e => { if (e.target === fbModal) fbModal.classList.add("hidden"); });
+      document.getElementById("fb-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        fbMsg.className = "text-xs text-[#94A3B8]";
+        fbMsg.textContent = "送出中...";
+        try {
+          const res = await fetch("./api/admin/feedback.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              category: document.getElementById("fb-cat").value,
+              track_id: document.getElementById("fb-track").value,
+              contact_email: document.getElementById("fb-email").value,
+              subject: document.getElementById("fb-subject").value,
+              message: document.getElementById("fb-message").value
+            })
+          });
+          const d = await res.json();
+          if (!res.ok || !d.ok) throw new Error(d.error || "送出失敗");
+          fbMsg.className = "text-xs text-[#10B981]";
+          fbMsg.textContent = "感謝回報！我們已收到你的意見。";
+          e.target.reset();
+        } catch (err) {
+          fbMsg.className = "text-xs text-[#F43F5E]";
+          fbMsg.textContent = err.message || "目前無法連線後端，請稍後再試";
         }
       });
 
-      canvas.addEventListener("pointerup", e => {
-        const p = pointerPos(e);
-        const moved = Math.hypot(p.x - downX, p.y - downY);
-        dragging = false;
-        if (moved < 6) {
-          const hit = projectedNodes.find(pn => pn.visible && Math.hypot(p.x - pn.sx, p.y - pn.sy) < pn.hitR);
-          if (hit) {
-            selectNode(hit.node, false);
-            if (autoDemo) {
-              if (autoTimer) clearTimeout(autoTimer);
-              autoTimer = setTimeout(stepAutoDemo, 320);
-            }
-          }
-        }
-      });
-
-      canvas.addEventListener("pointercancel", () => { dragging = false; });
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-
-        if (!dragging) {
-          if (autoOrbit) rotY += 0.0032;
-          rotY += velY;
-          rotX = Math.max(-1.0, Math.min(1.0, rotX + velX));
-          velY *= 0.92;
-          velX *= 0.92;
-        }
-
-        const cx = width * 0.5;
-        const cy = height * 0.5;
-        const baseR = Math.min(width, height) * 0.34;
-        const fov = 3.5;
-
-        // Orbit rings
-        ctx.save();
-        ctx.strokeStyle = "rgba(34, 211, 238, 0.16)";
-        ctx.lineWidth = 1;
-        for (const tilt of [0.32, -0.45]) {
-          ctx.beginPath();
-          for (let i = 0; i <= 72; i++) {
-            const a = (i / 72) * Math.PI * 2;
-            const rp = rotatePoint(Math.cos(a) * 1.24, Math.sin(a) * tilt * 0.45, Math.sin(a) * 1.24, rotX, rotY);
-            const scale = fov / (fov + rp.z);
-            const sx = cx + rp.x * baseR * scale;
-            const sy = cy + rp.y * baseR * scale;
-            if (i === 0) ctx.moveTo(sx, sy);
-            else ctx.lineTo(sx, sy);
-          }
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        // Inner particle globe
-        const pts = sphereDots.map(d => {
-          const rp = rotatePoint(d.x, d.y, d.z, rotX, rotY);
-          const scale = fov / (fov + rp.z);
-          return { sx: cx + rp.x * baseR * scale, sy: cy + rp.y * baseR * scale, z: rp.z, scale };
-        });
-
-        ctx.lineWidth = 0.6;
-        for (let i = 0; i < pts.length; i += 3) {
-          const a = pts[i];
-          if (a.z > 0.35) continue;
-          for (let j = i + 3; j < pts.length; j += 9) {
-            const b = pts[j];
-            const dist = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-            if (dist < baseR * 0.36) {
-              const alpha = (1 - dist / (baseR * 0.36)) * 0.18;
-              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.sx, a.sy);
-              ctx.lineTo(b.sx, b.sy);
-              ctx.stroke();
-            }
-          }
-        }
-
-        for (const p of pts) {
-          const depth = (1 - p.z) * 0.5;
-          const alpha = 0.15 + depth * 0.48;
-          const r = 1.0 + depth * 1.4;
-          ctx.fillStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 5 Interactive track nodes
-        projectedNodes = trackNodes.map(node => {
-          const visible = activeFilter === "all" || node.type === activeFilter;
-          const rp = rotatePoint(node.bx, node.by, node.bz, rotX, rotY);
-          const scale = fov / (fov + rp.z);
-          return { node, visible, sx: cx + rp.x * baseR * scale, sy: cy + rp.y * baseR * scale, z: rp.z, scale, hitR: 38 * scale };
-        }).sort((a, b) => b.z - a.z);
-
-        for (const pn of projectedNodes) {
-          if (!pn.visible) continue;
-          ctx.strokeStyle = `${pn.node.color}45`;
-          ctx.lineWidth = pn.node.id === selectedId ? 2 : 1;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(pn.sx, pn.sy);
-          ctx.stroke();
-        }
-
-        for (const pn of projectedNodes) {
-          if (!pn.visible) continue;
-          const isSel = pn.node.id === selectedId;
-          const depthAlpha = 0.62 + Math.max(0, (1.2 - pn.z) / 2.4) * 0.38;
-          ctx.save();
-          ctx.globalAlpha = depthAlpha;
-
-          const r = (isSel ? 12 : 7.5) * pn.scale;
-          ctx.fillStyle = `${pn.node.color}32`;
-          ctx.beginPath();
-          ctx.arc(pn.sx, pn.sy, r * 2.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = pn.node.color;
-          ctx.beginPath();
-          ctx.arc(pn.sx, pn.sy, r, 0, Math.PI * 2);
-          ctx.fill();
-
-          const label = pn.node.label;
-          ctx.font = `600 ${Math.round(12 * pn.scale)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-          const tw = ctx.measureText(label).width;
-          const px = pn.sx + r + 10;
-          const py = pn.sy - 11 * pn.scale;
-          const pw = tw + 16;
-          const ph = 22 * pn.scale;
-
-          ctx.fillStyle = isSel ? "rgba(15, 23, 42, 0.95)" : "rgba(15, 23, 42, 0.78)";
-          ctx.strokeStyle = isSel ? pn.node.color : "rgba(148, 163, 184, 0.4)";
-          ctx.lineWidth = isSel ? 1.5 : 1;
-          ctx.beginPath();
-          ctx.roundRect(px, py, pw, ph, 8);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = isSel ? "#FFFFFF" : "#E2E8F0";
-          ctx.textBaseline = "middle";
-          ctx.fillText(label, px + 8, py + ph / 2 + 0.5);
-          ctx.restore();
-        }
-
-        requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-
-      // Load active announcement if backend is running
+      // Load active announcement & active season challenge
       fetch("./api/admin/announcements.php?public=1")
         .then(r => r.ok ? r.json() : null)
         .then(d => {
@@ -1002,6 +777,19 @@
             document.getElementById("ann-strip-title").textContent = first.title;
             document.getElementById("ann-strip-content").textContent = `— ${first.content}`;
             document.getElementById("ann-strip").classList.remove("hidden");
+          }
+        })
+        .catch(() => {});
+
+      fetch("./api/admin/seasons.php?public=1")
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && d.ok && d.seasons && d.seasons.length > 0) {
+            const s = d.seasons[0];
+            document.getElementById("season-title").textContent = s.title;
+            document.getElementById("season-desc").textContent = s.description ? `— ${s.description}` : "";
+            document.getElementById("season-link").href = `./practice.html?track=${encodeURIComponent(s.track_id)}`;
+            document.getElementById("season-strip").classList.remove("hidden");
           }
         })
         .catch(() => {});
