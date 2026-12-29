@@ -982,7 +982,10 @@
       if (!res.ok) throw new Error("無法載入 tracks.json");
       const indexData = await res.json();
       trackList = indexData.tracks || [];
-      if (trackList.length > 0 && !trackList.some(t => t.track_id === settings.trackId)) {
+      const urlTrack = new URLSearchParams(window.location.search).get("track");
+      if (urlTrack && trackList.some(t => t.track_id === urlTrack)) {
+        settings.trackId = urlTrack;
+      } else if (trackList.length > 0 && !trackList.some(t => t.track_id === settings.trackId)) {
         settings.trackId = trackList[0].track_id;
       }
       renderControls();

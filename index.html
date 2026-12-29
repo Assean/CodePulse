@@ -8,6 +8,35 @@
   <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="./assets/css/style.css" />
+  <style>
+    .hero-3d-shell {
+      position: relative;
+      min-height: calc(100vh - 4rem);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 68% 42%, rgba(34, 211, 238, 0.16), transparent 44%),
+        radial-gradient(circle at 22% 78%, rgba(16, 185, 129, 0.11), transparent 38%),
+        linear-gradient(180deg, #0B1220 0%, #0F172A 60%, #0B1324 100%);
+    }
+    #scene3d {
+      touch-action: none;
+      cursor: grab;
+    }
+    #scene3d:active {
+      cursor: grabbing;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .view-pill.active {
+      background: rgba(34, 211, 238, 0.18);
+      color: #22D3EE;
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+  </style>
 </head>
 <body class="bg-aura flex flex-col min-h-screen">
 
@@ -18,7 +47,7 @@
         <img src="./assets/img/logo.svg" alt="CodePulse Logo" class="w-9 h-9" />
         <div class="flex items-center gap-2">
           <span class="font-mono-code font-bold text-lg sm:text-xl tracking-tight text-[#E2E8F0]">Code<span class="text-[#22D3EE]">Pulse</span></span>
-          <span class="hidden sm:inline-block text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">v1.0</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">v1.2</span>
         </div>
       </a>
 
@@ -42,72 +71,88 @@
       </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14 sm:pb-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 flex flex-col items-start gap-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E293B] border border-cyan-500/30 text-xs font-mono-code text-[#22D3EE]">
+    <!-- Phase 6: Interactive 3D Orbit Entry Hero -->
+    <section class="hero-3d-shell flex items-center">
+      <!-- Full-bleed Pure Canvas 3D Scene (zero external CDN dependency) -->
+      <canvas id="scene3d" class="absolute inset-0 w-full h-full z-0" aria-label="CodePulse 3D 軌道星系互動視圖"></canvas>
+
+      <!-- Subtle grid overlay -->
+      <div class="pointer-events-none absolute inset-0 z-0 opacity-[0.06]" style="background-image: linear-gradient(rgba(34,211,238,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.8) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
+        <!-- Left Brand Hero Copy -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-5 pointer-events-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-mono-code text-[#22D3EE]">
             <span class="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse"></span>
-            Type the syntax. Feel the flow.
+            3D Track Explorer • 570 題完整題庫
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#E2E8F0] leading-[1.15]">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#E2E8F0] leading-[1.12]">
             邊敲邊記，<br />
-            鍛鍊你的<span class="text-[#22D3EE]">極速開發手感</span>
+            探索你的<span class="text-[#22D3EE]">極速開發星系</span>
           </h1>
 
           <p class="text-base sm:text-lg text-[#94A3B8] max-w-xl leading-relaxed">
-            專為程式學習者打造的極速打字訓練器。結合 <strong class="text-[#E2E8F0] font-semibold">PHP、Python、C#</strong> 常用語法與 <strong class="text-[#E2E8F0] font-semibold">英文 1200／7000 單</strong>，敲擊當下直接複習極簡釋義，還能與好友開房即時 1v1 飆速對戰。
+            拖曳右側 3D 軌道模型或點擊節點，直接進入 <strong class="text-[#E2E8F0] font-semibold">PHP、Python、C#</strong> 語法與 <strong class="text-[#E2E8F0] font-semibold">英文 1200／7000 單</strong> 訓練，還能與好友開房即時 1v1 對戰。
           </p>
 
+          <!-- Primary CTA -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="./practice.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-base shadow-xl shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
               <span>開始使用</span>
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            <a href="./battle.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1E293B] hover:bg-[#263449] border border-slate-700/80 text-[#E2E8F0] font-semibold text-base transition-colors">
+            <a href="./battle.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl glass-panel hover:bg-slate-800/80 text-[#E2E8F0] font-semibold text-base transition-colors">
               好友即時對戰
             </a>
           </div>
 
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-[#94A3B8]">
-            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 免註冊立即練習</span>
-            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 支援手機與桌機</span>
-            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 100% 完全免費</span>
+          <!-- 3D View Filter Controls -->
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <button type="button" data-filter="all" class="view-pill active px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-medium text-[#94A3B8] glass-panel transition-all">全部軌道 (5)</button>
+            <button type="button" data-filter="code" class="view-pill px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-medium text-[#94A3B8] glass-panel transition-all">程式語法 (330)</button>
+            <button type="button" data-filter="vocab" class="view-pill px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-medium text-[#94A3B8] glass-panel transition-all">英文單字 (240)</button>
+            <button type="button" id="btn-toggle-orbit" class="px-3 py-1.5 rounded-xl border border-slate-700/80 text-xs font-mono-code text-[#22D3EE] glass-panel hover:border-cyan-400/50 transition-all">旋轉中</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 免註冊即刻練習</span>
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 零外部 3D CDN 負載</span>
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 100% 免費</span>
           </div>
         </div>
 
-        <!-- Right Interactive Preview Card -->
-        <div class="lg:col-span-5">
-          <div class="relative bg-[#1E293B] border border-slate-700/70 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/40 overflow-hidden">
-            <div class="flex items-center justify-between mb-6">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]/80"></span>
-              </div>
-              <span id="demo-badge" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-[#0F172A] text-[#22D3EE] border border-slate-700/70">php • loop</span>
+        <!-- Right Floating Selected 3D Node Inspector Card -->
+        <div class="lg:col-span-6 flex flex-col items-end justify-end min-h-[260px] lg:min-h-[420px]">
+          <div id="node-card" class="glass-panel rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl shadow-black/40 pointer-events-auto transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="node-badge" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">code • 110 詞</span>
+              <span class="text-[11px] text-[#64748B] font-mono-code">拖曳畫面旋轉視角</span>
             </div>
 
-            <div class="min-h-[150px] flex flex-col items-center justify-center text-center">
-              <div id="demo-word" class="font-mono-code text-4xl sm:text-5xl font-bold tracking-wide text-[#E2E8F0]"></div>
-              <div id="demo-gloss" class="mt-3 text-base text-[#94A3B8] font-medium">遍歷陣列</div>
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 id="node-title" class="text-2xl font-bold text-[#E2E8F0]">PHP</h2>
+              <span id="node-sub" class="text-xs font-mono-code text-[#94A3B8]">PHP 常用語法</span>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-slate-700/50 grid grid-cols-3 gap-2 text-center font-mono-code">
-              <div>
-                <div class="text-[10px] text-[#64748B]">NET WPM</div>
-                <div class="text-lg font-bold text-[#22D3EE]">84.2</div>
+            <p id="node-desc" class="text-sm text-[#94A3B8] mt-2 leading-relaxed">
+              流程控制、陣列、字串處理、例外與 OOP 常用關鍵字。
+            </p>
+
+            <!-- Live mini typing preview inside inspector -->
+            <div class="mt-4 px-4 py-3 rounded-2xl bg-[#0F172A]/85 border border-slate-700/60 flex items-center justify-between gap-3">
+              <span id="demo-word" class="font-mono-code text-xl font-bold text-[#E2E8F0]">foreach</span>
+              <span id="demo-gloss" class="text-xs text-[#94A3B8]">遍歷陣列</span>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-[11px] font-mono-code text-[#94A3B8]">
+                <span>WPM <strong class="text-[#22D3EE]">84+</strong></span>
+                <span>ACC <strong class="text-[#10B981]">98%</strong></span>
               </div>
-              <div>
-                <div class="text-[10px] text-[#64748B]">ACC</div>
-                <div class="text-lg font-bold text-[#10B981]">98.5%</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-[#64748B]">COMBO</div>
-                <div class="text-lg font-bold text-[#F59E0B]">14</div>
-              </div>
+              <a id="node-cta" href="./practice.html?track=php" class="px-4 py-2 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-xs transition-colors">
+                練習此軌道 →
+              </a>
             </div>
           </div>
         </div>
@@ -118,35 +163,35 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/70">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0]">五大內建訓練軌道</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0]">五大內建訓練軌道（共 570 題）</h2>
           <p class="text-sm text-[#94A3B8] mt-1">一軌道一輕量 JSON 題庫，載入一次即可本機極速洗牌開局。</p>
         </div>
         <a href="./practice.html" class="text-sm text-[#22D3EE] hover:underline font-medium">進入練習 →</a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
-          <div class="font-mono-code text-xs text-[#22D3EE] mb-2">code</div>
+        <a href="./practice.html?track=php" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+          <div class="flex items-center justify-between font-mono-code text-xs text-[#22D3EE] mb-2"><span>code</span><span>110 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">PHP</div>
           <p class="text-xs text-[#94A3B8] mt-1">流程控制、例外處理、陣列與 OOP 語法</p>
         </a>
-        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
-          <div class="font-mono-code text-xs text-[#22D3EE] mb-2">code</div>
+        <a href="./practice.html?track=python" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+          <div class="flex items-center justify-between font-mono-code text-xs text-[#22D3EE] mb-2"><span>code</span><span>110 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">Python</div>
           <p class="text-xs text-[#94A3B8] mt-1">函式、模組匯入、資料型別與非同步語法</p>
         </a>
-        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
-          <div class="font-mono-code text-xs text-[#22D3EE] mb-2">code</div>
+        <a href="./practice.html?track=csharp" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+          <div class="flex items-center justify-between font-mono-code text-xs text-[#22D3EE] mb-2"><span>code</span><span>110 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">C#</div>
           <p class="text-xs text-[#94A3B8] mt-1">修飾詞、Task 非同步、LINQ 與常見關鍵字</p>
         </a>
-        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
-          <div class="font-mono-code text-xs text-[#10B981] mb-2">vocab</div>
+        <a href="./practice.html?track=en_1200" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
+          <div class="flex items-center justify-between font-mono-code text-xs text-[#10B981] mb-2"><span>vocab</span><span>120 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">英文 1200</div>
           <p class="text-xs text-[#94A3B8] mt-1">基礎高頻常用單字與簡短中文釋義</p>
         </a>
-        <a href="./practice.html" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
-          <div class="font-mono-code text-xs text-[#10B981] mb-2">vocab</div>
+        <a href="./practice.html?track=en_7000" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
+          <div class="flex items-center justify-between font-mono-code text-xs text-[#10B981] mb-2"><span>vocab</span><span>120 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">英文 7000</div>
           <p class="text-xs text-[#94A3B8] mt-1">進階閱讀與英打衝刺常用字彙</p>
         </a>
@@ -206,41 +251,361 @@
   <script>
     (() => {
       "use strict";
-      // Subtle animated syntax preview card
-      const demos = [
-        { badge: "php • loop", term: "foreach", gloss: "遍歷陣列" },
-        { badge: "python • exception", term: "except", gloss: "捕捉例外" },
-        { badge: "csharp • async", term: "await", gloss: "等待工作完成" },
-        { badge: "en_7000 • adj", term: "accurate", gloss: "準確的" }
-      ];
-      let dIdx = 0, charIdx = 0, deleting = false;
-      const elBadge = document.getElementById("demo-badge");
-      const elWord = document.getElementById("demo-word");
-      const elGloss = document.getElementById("demo-gloss");
 
-      function tick() {
-        const cur = demos[dIdx];
-        elBadge.textContent = cur.badge;
-        elGloss.textContent = cur.gloss;
-        const shown = cur.term.slice(0, charIdx);
-        elWord.innerHTML = `${shown}<span class="caret-bar"></span>`;
-
-        if (!deleting && charIdx < cur.term.length) {
-          charIdx++;
-          setTimeout(tick, 130);
-        } else if (!deleting && charIdx === cur.term.length) {
-          deleting = true;
-          setTimeout(tick, 1400);
-        } else if (deleting && charIdx > 0) {
-          charIdx--;
-          setTimeout(tick, 65);
-        } else {
-          deleting = false;
-          dIdx = (dIdx + 1) % demos.length;
-          setTimeout(tick, 320);
+      // ---------- Track metadata for 3D orbit nodes ----------
+      const trackNodes = [
+        {
+          id: "php",
+          label: "PHP",
+          full: "PHP 常用語法",
+          type: "code",
+          count: 110,
+          color: "#22D3EE",
+          desc: "流程控制、陣列、字串處理、例外與 OOP 常用關鍵字。",
+          sample: "foreach",
+          gloss: "遍歷陣列",
+          lon: 0.0,
+          lat: 0.35
+        },
+        {
+          id: "python",
+          label: "Python",
+          full: "Python 常用語法",
+          type: "code",
+          count: 110,
+          color: "#38BDF8",
+          desc: "函式定義、模組匯入、型別標註、生成式與非同步語法。",
+          sample: "except",
+          gloss: "捕捉例外",
+          lon: 1.25,
+          lat: -0.25
+        },
+        {
+          id: "csharp",
+          label: "C#",
+          full: "C# 常用語法",
+          type: "code",
+          count: 110,
+          color: "#818CF8",
+          desc: "修飾詞、Task 非同步、LINQ 查詢與泛型限制關鍵字。",
+          sample: "await",
+          gloss: "等待工作完成",
+          lon: 2.55,
+          lat: 0.42
+        },
+        {
+          id: "en_1200",
+          label: "英文 1200",
+          full: "英文基礎 1200 單",
+          type: "vocab",
+          count: 120,
+          color: "#10B981",
+          desc: "高頻基礎英文單字搭配極簡中文釋義，快速拉升英打穩定度。",
+          sample: "balance",
+          gloss: "平衡",
+          lon: 3.9,
+          lat: -0.35
+        },
+        {
+          id: "en_7000",
+          label: "英文 7000",
+          full: "英文進階 7000 單",
+          type: "vocab",
+          count: 120,
+          color: "#F59E0B",
+          desc: "進階閱讀與技術文件常見字彙，強化長字拼寫與節奏。",
+          sample: "benchmark",
+          gloss: "基準、標竿",
+          lon: 5.1,
+          lat: 0.18
         }
+      ];
+
+      // Inspector DOM
+      const elBadge = document.getElementById("node-badge");
+      const elTitle = document.getElementById("node-title");
+      const elSub = document.getElementById("node-sub");
+      const elDesc = document.getElementById("node-desc");
+      const elCta = document.getElementById("node-cta");
+      const elDemoWord = document.getElementById("demo-word");
+      const elDemoGloss = document.getElementById("demo-gloss");
+
+      let selectedId = "php";
+      let activeFilter = "all";
+      let autoOrbit = true;
+
+      function selectNode(node) {
+        selectedId = node.id;
+        elBadge.textContent = `${node.type} • ${node.count} 詞`;
+        elBadge.style.color = node.color;
+        elBadge.style.borderColor = `${node.color}55`;
+        elBadge.style.backgroundColor = `${node.color}20`;
+        elTitle.textContent = node.label;
+        elSub.textContent = node.full;
+        elDesc.textContent = node.desc;
+        elDemoWord.textContent = node.sample;
+        elDemoGloss.textContent = node.gloss;
+        elCta.href = `./practice.html?track=${encodeURIComponent(node.id)}`;
       }
-      tick();
+      selectNode(trackNodes[0]);
+
+      // Filter pills
+      document.querySelectorAll(".view-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".view-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          const visible = trackNodes.filter(n => activeFilter === "all" || n.type === activeFilter);
+          if (visible.length && !visible.some(n => n.id === selectedId)) {
+            selectNode(visible[0]);
+          }
+        });
+      });
+
+      const btnOrbit = document.getElementById("btn-toggle-orbit");
+      btnOrbit.addEventListener("click", () => {
+        autoOrbit = !autoOrbit;
+        btnOrbit.textContent = autoOrbit ? "旋轉中" : "已暫停";
+      });
+
+      // ---------- Pure Canvas 3D Projection Engine ----------
+      const canvas = document.getElementById("scene3d");
+      const ctx = canvas.getContext("2d");
+
+      let width = 0, height = 0, dpr = 1;
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      // Build Fibonacci sphere dots
+      const sphereDots = [];
+      const dotCount = 170;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < dotCount; i++) {
+        const y = 1 - (i / (dotCount - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * i;
+        sphereDots.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+      }
+
+      // Compute 3D coords for track nodes
+      trackNodes.forEach(n => {
+        const radius = 1.26;
+        n.bx = Math.cos(n.lat) * Math.cos(n.lon) * radius;
+        n.by = Math.sin(n.lat) * radius;
+        n.bz = Math.cos(n.lat) * Math.sin(n.lon) * radius;
+      });
+
+      let rotY = -0.45, rotX = 0.22;
+      let velY = 0, velX = 0;
+      let dragging = false, lastX = 0, lastY = 0;
+      let projectedNodes = [];
+
+      function rotatePoint(x, y, z, rx, ry) {
+        const cosY = Math.cos(ry), sinY = Math.sin(ry);
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const cosX = Math.cos(rx), sinX = Math.sin(rx);
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function pointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true;
+        const p = pointerPos(e);
+        lastX = p.x;
+        lastY = p.y;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", e => {
+        const p = pointerPos(e);
+        if (dragging) {
+          const dx = p.x - lastX;
+          const dy = p.y - lastY;
+          velY = dx * 0.0065;
+          velX = dy * 0.0055;
+          rotY += velY;
+          rotX = Math.max(-1.0, Math.min(1.0, rotX + velX));
+          lastX = p.x;
+          lastY = p.y;
+        } else {
+          // Hover cursor check
+          const hit = projectedNodes.find(pn => pn.visible && Math.hypot(p.x - pn.sx, p.y - pn.sy) < pn.hitR);
+          canvas.style.cursor = hit ? "pointer" : "grab";
+        }
+      });
+
+      canvas.addEventListener("pointerup", e => {
+        const p = pointerPos(e);
+        const moved = Math.hypot(p.x - lastX, p.y - lastY);
+        dragging = false;
+        if (moved < 6) {
+          const hit = projectedNodes.find(pn => pn.visible && Math.hypot(p.x - pn.sx, p.y - pn.sy) < pn.hitR);
+          if (hit) selectNode(hit.node);
+        }
+      });
+
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (!dragging) {
+          if (autoOrbit) rotY += 0.0032;
+          rotY += velY;
+          rotX = Math.max(-1.0, Math.min(1.0, rotX + velX));
+          velY *= 0.92;
+          velX *= 0.92;
+        }
+
+        const isWide = width >= 1024;
+        const cx = isWide ? width * 0.67 : width * 0.5;
+        const cy = isWide ? height * 0.48 : height * 0.52;
+        const baseR = Math.min(width, height) * (isWide ? 0.29 : 0.34);
+        const fov = 3.4;
+
+        // Draw orbital rings
+        ctx.save();
+        ctx.strokeStyle = "rgba(34, 211, 238, 0.14)";
+        ctx.lineWidth = 1;
+        for (const tilt of [0.32, -0.45]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 72; i++) {
+            const a = (i / 72) * Math.PI * 2;
+            const rp = rotatePoint(Math.cos(a) * 1.26, Math.sin(a) * tilt * 0.45, Math.sin(a) * 1.26, rotX, rotY);
+            const scale = fov / (fov + rp.z);
+            const sx = cx + rp.x * baseR * scale;
+            const sy = cy + rp.y * baseR * scale;
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Draw inner particle globe
+        const pts = sphereDots.map(d => {
+          const rp = rotatePoint(d.x, d.y, d.z, rotX, rotY);
+          const scale = fov / (fov + rp.z);
+          return { sx: cx + rp.x * baseR * scale, sy: cy + rp.y * baseR * scale, z: rp.z, scale };
+        });
+
+        // Subtle connecting lines between front dots
+        ctx.lineWidth = 0.6;
+        for (let i = 0; i < pts.length; i += 3) {
+          const a = pts[i];
+          if (a.z > 0.35) continue;
+          for (let j = i + 3; j < pts.length; j += 9) {
+            const b = pts[j];
+            const dist = Math.hypot(a.sx - b.sx, a.sy - b.sy);
+            if (dist < baseR * 0.34) {
+              const alpha = (1 - dist / (baseR * 0.34)) * 0.16;
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (const p of pts) {
+          const depth = (1 - p.z) * 0.5;
+          const alpha = 0.12 + depth * 0.45;
+          const r = 1.0 + depth * 1.4;
+          ctx.fillStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw 5 interactive track nodes
+        projectedNodes = trackNodes.map(node => {
+          const visible = activeFilter === "all" || node.type === activeFilter;
+          const rp = rotatePoint(node.bx, node.by, node.bz, rotX, rotY);
+          const scale = fov / (fov + rp.z);
+          return {
+            node,
+            visible,
+            sx: cx + rp.x * baseR * scale,
+            sy: cy + rp.y * baseR * scale,
+            z: rp.z,
+            scale,
+            hitR: 34 * scale
+          };
+        }).sort((a, b) => b.z - a.z);
+
+        // Connect visible nodes to center core
+        for (const pn of projectedNodes) {
+          if (!pn.visible) continue;
+          ctx.strokeStyle = `${pn.node.color}40`;
+          ctx.lineWidth = pn.node.id === selectedId ? 1.8 : 1;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(pn.sx, pn.sy);
+          ctx.stroke();
+        }
+
+        for (const pn of projectedNodes) {
+          if (!pn.visible) continue;
+          const isSel = pn.node.id === selectedId;
+          const depthAlpha = 0.55 + Math.max(0, (1.2 - pn.z) / 2.4) * 0.45;
+          ctx.save();
+          ctx.globalAlpha = depthAlpha;
+
+          // Glow ring
+          const r = (isSel ? 11 : 7) * pn.scale;
+          ctx.fillStyle = `${pn.node.color}30`;
+          ctx.beginPath();
+          ctx.arc(pn.sx, pn.sy, r * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Core dot
+          ctx.fillStyle = pn.node.color;
+          ctx.beginPath();
+          ctx.arc(pn.sx, pn.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Floating label chip
+          const label = pn.node.label;
+          ctx.font = `600 ${Math.round(12 * pn.scale)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          const tw = ctx.measureText(label).width;
+          const px = pn.sx + r + 10;
+          const py = pn.sy - 11 * pn.scale;
+          const pw = tw + 16;
+          const ph = 22 * pn.scale;
+
+          ctx.fillStyle = isSel ? "rgba(15, 23, 42, 0.94)" : "rgba(15, 23, 42, 0.72)";
+          ctx.strokeStyle = isSel ? pn.node.color : "rgba(148, 163, 184, 0.35)";
+          ctx.lineWidth = isSel ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, ph, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isSel ? "#FFFFFF" : "#E2E8F0";
+          ctx.textBaseline = "middle";
+          ctx.fillText(label, px + 8, py + ph / 2 + 0.5);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
 
       // Load active announcement if backend is running
       fetch("./api/admin/announcements.php?public=1")

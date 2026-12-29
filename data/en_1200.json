@@ -4,8 +4,8 @@
     "name": "英文 1200",
     "full_name": "英文基礎 1200 單",
     "track_type": "vocab",
-    "version": "1.0.0",
-    "updated_at": "2026-12-28"
+    "version": "1.2.0",
+    "updated_at": "2026-12-29"
   },
   "items": [
     {
@@ -320,6 +320,531 @@
       "id": 45,
       "term": "window",
       "gloss": "窗戶",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 46,
+      "term": "airport",
+      "gloss": "機場",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 47,
+      "term": "already",
+      "gloss": "已經",
+      "category": "adv",
+      "level": 1
+    },
+    {
+      "id": 48,
+      "term": "amazing",
+      "gloss": "驚人的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 49,
+      "term": "animal",
+      "gloss": "動物",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 50,
+      "term": "another",
+      "gloss": "另一個",
+      "category": "det",
+      "level": 1
+    },
+    {
+      "id": 51,
+      "term": "anyone",
+      "gloss": "任何人",
+      "category": "pron",
+      "level": 1
+    },
+    {
+      "id": 52,
+      "term": "around",
+      "gloss": "周圍、大約",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 53,
+      "term": "august",
+      "gloss": "八月",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 54,
+      "term": "balance",
+      "gloss": "平衡",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 55,
+      "term": "basket",
+      "gloss": "籃子",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 56,
+      "term": "beauty",
+      "gloss": "美麗",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 57,
+      "term": "behind",
+      "gloss": "在後面",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 58,
+      "term": "between",
+      "gloss": "在之間",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 59,
+      "term": "borrow",
+      "gloss": "借入",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 60,
+      "term": "bridge",
+      "gloss": "橋樑",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 61,
+      "term": "camera",
+      "gloss": "相機",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 62,
+      "term": "careful",
+      "gloss": "小心的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 63,
+      "term": "center",
+      "gloss": "中心",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 64,
+      "term": "chance",
+      "gloss": "機會",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 65,
+      "term": "circle",
+      "gloss": "圓圈",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 66,
+      "term": "clever",
+      "gloss": "聰明的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 67,
+      "term": "corner",
+      "gloss": "角落",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 68,
+      "term": "couple",
+      "gloss": "一對、幾個",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 69,
+      "term": "danger",
+      "gloss": "危險",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 70,
+      "term": "dinner",
+      "gloss": "晚餐",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 71,
+      "term": "doctor",
+      "gloss": "醫生",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 72,
+      "term": "dollar",
+      "gloss": "美元",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 73,
+      "term": "double",
+      "gloss": "雙倍的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 74,
+      "term": "driver",
+      "gloss": "司機",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 75,
+      "term": "effort",
+      "gloss": "努力",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 76,
+      "term": "engine",
+      "gloss": "引擎",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 77,
+      "term": "excuse",
+      "gloss": "藉口、原諒",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 78,
+      "term": "famous",
+      "gloss": "著名的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 79,
+      "term": "finish",
+      "gloss": "完成",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 80,
+      "term": "flight",
+      "gloss": "航班",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 81,
+      "term": "follow",
+      "gloss": "跟隨",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 82,
+      "term": "forest",
+      "gloss": "森林",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 83,
+      "term": "forget",
+      "gloss": "忘記",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 84,
+      "term": "friend",
+      "gloss": "朋友",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 85,
+      "term": "garden",
+      "gloss": "花園",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 86,
+      "term": "ground",
+      "gloss": "地面",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 87,
+      "term": "happen",
+      "gloss": "發生",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 88,
+      "term": "harbor",
+      "gloss": "港口",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 89,
+      "term": "helper",
+      "gloss": "幫手",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 90,
+      "term": "history",
+      "gloss": "歷史",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 91,
+      "term": "hungry",
+      "gloss": "飢餓的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 92,
+      "term": "inside",
+      "gloss": "裡面",
+      "category": "prep",
+      "level": 1
+    },
+    {
+      "id": 93,
+      "term": "invite",
+      "gloss": "邀請",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 94,
+      "term": "jacket",
+      "gloss": "外套",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 95,
+      "term": "junior",
+      "gloss": "較年幼的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 96,
+      "term": "kitchen",
+      "gloss": "廚房",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 97,
+      "term": "leader",
+      "gloss": "領導者",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 98,
+      "term": "letter",
+      "gloss": "信件、字母",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 99,
+      "term": "library",
+      "gloss": "圖書館",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 100,
+      "term": "manage",
+      "gloss": "管理、設法",
+      "category": "verb",
+      "level": 1
+    },
+    {
+      "id": 101,
+      "term": "matter",
+      "gloss": "事情、重要",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 102,
+      "term": "memory",
+      "gloss": "記憶",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 103,
+      "term": "middle",
+      "gloss": "中間",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 104,
+      "term": "minute",
+      "gloss": "分鐘",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 105,
+      "term": "mirror",
+      "gloss": "鏡子",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 106,
+      "term": "modern",
+      "gloss": "現代的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 107,
+      "term": "museum",
+      "gloss": "博物館",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 108,
+      "term": "narrow",
+      "gloss": "狹窄的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 109,
+      "term": "nearly",
+      "gloss": "幾乎",
+      "category": "adv",
+      "level": 1
+    },
+    {
+      "id": 110,
+      "term": "orange",
+      "gloss": "柳橙、橘色",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 111,
+      "term": "parent",
+      "gloss": "父母",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 112,
+      "term": "people",
+      "gloss": "人們",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 113,
+      "term": "person",
+      "gloss": "個人",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 114,
+      "term": "pocket",
+      "gloss": "口袋",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 115,
+      "term": "polite",
+      "gloss": "有禮貌的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 116,
+      "term": "public",
+      "gloss": "公開的",
+      "category": "adj",
+      "level": 1
+    },
+    {
+      "id": 117,
+      "term": "season",
+      "gloss": "季節",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 118,
+      "term": "second",
+      "gloss": "秒、第二",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 119,
+      "term": "shadow",
+      "gloss": "影子",
+      "category": "noun",
+      "level": 1
+    },
+    {
+      "id": 120,
+      "term": "street",
+      "gloss": "街道",
       "category": "noun",
       "level": 1
     }

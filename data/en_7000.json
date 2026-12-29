@@ -4,8 +4,8 @@
     "name": "英文 7000",
     "full_name": "英文進階 7000 單",
     "track_type": "vocab",
-    "version": "1.0.0",
-    "updated_at": "2026-12-28"
+    "version": "1.2.0",
+    "updated_at": "2026-12-29"
   },
   "items": [
     {
@@ -322,6 +322,531 @@
       "gloss": "轉移、傳送",
       "category": "verb",
       "level": 2
+    },
+    {
+      "id": 46,
+      "term": "accelerate",
+      "gloss": "加速",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 47,
+      "term": "accommodate",
+      "gloss": "容納、配合",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 48,
+      "term": "acknowledge",
+      "gloss": "承認、感謝",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 49,
+      "term": "adapt",
+      "gloss": "適應、改編",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 50,
+      "term": "advocate",
+      "gloss": "提倡、擁護",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 51,
+      "term": "allocate",
+      "gloss": "分配",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 52,
+      "term": "alternative",
+      "gloss": "替代方案",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 53,
+      "term": "ambiguous",
+      "gloss": "模糊不清的",
+      "category": "adj",
+      "level": 3
+    },
+    {
+      "id": 54,
+      "term": "anticipate",
+      "gloss": "預期、期盼",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 55,
+      "term": "appropriate",
+      "gloss": "適當的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 56,
+      "term": "assess",
+      "gloss": "評估",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 57,
+      "term": "assume",
+      "gloss": "假設、承擔",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 58,
+      "term": "attribute",
+      "gloss": "屬性、歸因",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 59,
+      "term": "authority",
+      "gloss": "權威、當局",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 60,
+      "term": "benchmark",
+      "gloss": "基準、標竿",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 61,
+      "term": "boundary",
+      "gloss": "邊界",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 62,
+      "term": "breakthrough",
+      "gloss": "突破",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 63,
+      "term": "category",
+      "gloss": "類別",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 64,
+      "term": "challenge",
+      "gloss": "挑戰",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 65,
+      "term": "clarify",
+      "gloss": "釐清",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 66,
+      "term": "collapse",
+      "gloss": "倒塌、崩潰",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 67,
+      "term": "compatible",
+      "gloss": "相容的",
+      "category": "adj",
+      "level": 3
+    },
+    {
+      "id": 68,
+      "term": "compensate",
+      "gloss": "補償",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 69,
+      "term": "component",
+      "gloss": "元件、組成",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 70,
+      "term": "comprehensive",
+      "gloss": "全面的",
+      "category": "adj",
+      "level": 3
+    },
+    {
+      "id": 71,
+      "term": "concentrate",
+      "gloss": "專注、集中",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 72,
+      "term": "conclude",
+      "gloss": "總結、推論",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 73,
+      "term": "consistent",
+      "gloss": "一致的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 74,
+      "term": "constraint",
+      "gloss": "限制條件",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 75,
+      "term": "contribute",
+      "gloss": "貢獻、促成",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 76,
+      "term": "convert",
+      "gloss": "轉換",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 77,
+      "term": "coordinate",
+      "gloss": "協調、座標",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 78,
+      "term": "criteria",
+      "gloss": "準則、標準",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 79,
+      "term": "demonstrate",
+      "gloss": "展示、證明",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 80,
+      "term": "derive",
+      "gloss": "衍生、推導",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 81,
+      "term": "detect",
+      "gloss": "偵測",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 82,
+      "term": "dimension",
+      "gloss": "維度、尺寸",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 83,
+      "term": "distinct",
+      "gloss": "獨特、明確",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 84,
+      "term": "distribute",
+      "gloss": "分布、發放",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 85,
+      "term": "dominant",
+      "gloss": "主導的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 86,
+      "term": "eliminate",
+      "gloss": "消除、排除",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 87,
+      "term": "emphasize",
+      "gloss": "強調",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 88,
+      "term": "encounter",
+      "gloss": "遭遇、遇見",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 89,
+      "term": "establish",
+      "gloss": "建立",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 90,
+      "term": "exclude",
+      "gloss": "排除",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 91,
+      "term": "execute",
+      "gloss": "執行",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 92,
+      "term": "expand",
+      "gloss": "擴展",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 93,
+      "term": "framework",
+      "gloss": "框架",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 94,
+      "term": "fundamental",
+      "gloss": "基本的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 95,
+      "term": "guarantee",
+      "gloss": "保證",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 96,
+      "term": "implement",
+      "gloss": "實作、執行",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 97,
+      "term": "incentive",
+      "gloss": "誘因、激勵",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 98,
+      "term": "incorporate",
+      "gloss": "納入、合併",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 99,
+      "term": "inevitable",
+      "gloss": "不可避免的",
+      "category": "adj",
+      "level": 3
+    },
+    {
+      "id": 100,
+      "term": "infrastructure",
+      "gloss": "基礎設施",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 101,
+      "term": "integrate",
+      "gloss": "整合",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 102,
+      "term": "interpret",
+      "gloss": "詮釋、直譯",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 103,
+      "term": "justify",
+      "gloss": "證明正當",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 104,
+      "term": "mechanism",
+      "gloss": "機制",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 105,
+      "term": "migrate",
+      "gloss": "遷移",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 106,
+      "term": "minimize",
+      "gloss": "最小化",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 107,
+      "term": "modify",
+      "gloss": "修改",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 108,
+      "term": "negotiate",
+      "gloss": "協商、談判",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 109,
+      "term": "objective",
+      "gloss": "目標、客觀",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 110,
+      "term": "optimize",
+      "gloss": "最佳化",
+      "category": "verb",
+      "level": 3
+    },
+    {
+      "id": 111,
+      "term": "outcome",
+      "gloss": "結果",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 112,
+      "term": "paradigm",
+      "gloss": "典範",
+      "category": "noun",
+      "level": 3
+    },
+    {
+      "id": 113,
+      "term": "parameter",
+      "gloss": "參數",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 114,
+      "term": "perspective",
+      "gloss": "觀點、視角",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 115,
+      "term": "precise",
+      "gloss": "精確的",
+      "category": "adj",
+      "level": 2
+    },
+    {
+      "id": 116,
+      "term": "predict",
+      "gloss": "預測",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 117,
+      "term": "principle",
+      "gloss": "原則",
+      "category": "noun",
+      "level": 2
+    },
+    {
+      "id": 118,
+      "term": "resilient",
+      "gloss": "有韌性的",
+      "category": "adj",
+      "level": 3
+    },
+    {
+      "id": 119,
+      "term": "simulate",
+      "gloss": "模擬",
+      "category": "verb",
+      "level": 2
+    },
+    {
+      "id": 120,
+      "term": "sustainable",
+      "gloss": "永續的",
+      "category": "adj",
+      "level": 3
     }
   ]
 }
