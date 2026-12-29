@@ -411,7 +411,11 @@ $isSuper = $isAuthorized && (string)$user['role'] === 'super_admin';
           if (body !== null) opts.body = JSON.stringify(body);
         }
         const res = await fetch(url, opts);
-        const data = await res.json();
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch {
+          throw new Error(`伺服器回傳非 JSON（HTTP ${res.status}），請檢查 PHP 錯誤紀錄或資料庫遷移`);
+        }
         if (!res.ok || !data.ok) throw new Error(data.error || "操作失敗");
         return data;
       }
@@ -801,7 +805,11 @@ $isSuper = $isAuthorized && (string)$user['role'] === 'super_admin';
           fd.append("allow_core", document.getElementById("chk-allow-core").checked ? "1" : "0");
           fd.append("update_zip", inp.files[0]);
           const res = await fetch("../api/admin/updater.php", { method: "POST", headers: { "X-CSRF-Token": CSRF }, body: fd });
-          const d = await res.json();
+          const text = await res.text();
+          let d;
+          try { d = JSON.parse(text); } catch {
+            throw new Error(`上傳端點回傳非 JSON（HTTP ${res.status}），請檢查 PHP 錯誤紀錄`);
+          }
           if (!res.ok || !d.ok) throw new Error(d.error || "上傳處理失敗");
           return d;
         }

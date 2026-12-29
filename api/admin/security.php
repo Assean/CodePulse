@@ -22,14 +22,28 @@ if ($method === 'GET') {
          LIMIT 30'
     )->fetchAll();
 
-    $blacklist = $pdo->query(
-        'SELECT b.*, u.display_name AS creator_name
-         FROM ip_blacklist b
-         LEFT JOIN users u ON u.id = b.created_by
-         ORDER BY b.id DESC LIMIT 100'
-    )->fetchAll();
+    $blacklist = [];
+    $warning = '';
+    try {
+        $blacklist = $pdo->query(
+            'SELECT b.*, u.display_name AS creator_name
+             FROM ip_blacklist b
+             LEFT JOIN users u ON u.id = b.created_by
+             ORDER BY b.id DESC LIMIT 100'
+        )->fetchAll();
+    } catch (PDOException $e) {
+        if (str_contains($e->getMessage(), '1146') || $e->getCode() === '42S02') {
+            $warning = '尚未建立 ip_blacklist 資料表，請至「更新管理」執行 P8 遷移 SQL（sql/migrations_p8.sql）';
+        } else {
+            throw $e;
+        }
+    }
 
-    jsonResponse(['ok' => true, 'suspicious_users' => $suspicious, 'blacklist' => $blacklist]);
+    $resp = ['ok' => true, 'suspicious_users' => $suspicious, 'blacklist' => $blacklist];
+    if ($warning !== '') {
+        $resp['warning'] = $warning;
+    }
+    jsonResponse($resp);
 }
 
 if ($method === 'POST') {

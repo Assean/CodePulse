@@ -96,10 +96,11 @@ $eta = trim((string)($data['eta'] ?? ''));
       </div>
     <?php endif; ?>
 
-    <div class="mt-7 flex flex-wrap justify-center gap-3 text-xs">
-      <a href="./profile.html" class="px-4 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-[#94A3B8] hover:text-[#22D3EE]">管理員登入</a>
-      <a href="./admin/index.php" class="px-4 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-[#94A3B8] hover:text-[#22D3EE]">管理後台</a>
-    </div>
+    <?php if ($preview !== ''): ?>
+      <div class="mt-6 text-[11px] text-[#64748B]">
+        （正式對外頁面已隱藏管理員登入與後台入口，降低攻擊面。）
+      </div>
+    <?php endif; ?>
   </div>
 
   <div class="mt-6 text-xs text-[#64748B]">

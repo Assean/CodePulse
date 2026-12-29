@@ -7,6 +7,24 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 
+// 確保 /api/ 端點不會把 PHP HTML 錯誤 (<br /><b>...) 直接回傳給前端 fetch().json()
+if (strpos((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/api/') !== false) {
+    ini_set('display_errors', '0');
+    set_exception_handler(static function (Throwable $e): void {
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store');
+        }
+        $msg = '伺服器內部錯誤';
+        if ($e instanceof PDOException && str_contains($e->getMessage(), '1146')) {
+            $msg = '資料表尚未建立，請先到「更新管理」執行資料庫遷移（sql/migrations_p8.sql）';
+        }
+        echo json_encode(['ok' => false, 'error' => $msg], JSON_UNESCAPED_UNICODE);
+        exit;
+    });
+}
+
 function startSecureSession(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
