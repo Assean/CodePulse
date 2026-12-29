@@ -22,8 +22,9 @@ $correctChars = (int)($body['correct_chars'] ?? 0);
 $errorChars = (int)($body['error_chars'] ?? 0);
 $wordCount = (int)($body['word_count'] ?? 0);
 
+$validTracks = ['php', 'python', 'csharp', 'en_1200', 'en_7000'];
 $validModes = ['time' => [15, 30, 60, 120], 'words' => [15, 30, 50, 100]];
-if ($trackId === '' || !preg_match('/^[a-z0-9_]{2,32}$/', $trackId)) {
+if (!in_array($trackId, $validTracks, true)) {
     jsonResponse(['ok' => false, 'error' => 'track_id 不合法'], 400);
 }
 if (!isset($validModes[$mode]) || !in_array($modeValue, $validModes[$mode], true)) {
@@ -33,14 +34,21 @@ if ($durationMs <= 0 || $correctChars < 0 || $errorChars < 0 || $wordCount < 0) 
     jsonResponse(['ok' => false, 'error' => '成績數值異常'], 400);
 }
 
-$accuracy = max(0.0, min(100.0, round($accuracy, 2)));
-$wpm = max(0.0, round($wpm, 2));
-$rawWpm = max(0.0, round($rawWpm, 2));
-
-// 基礎防作弊初篩：WPM 超過 220 或平均單鍵間隔小於 28ms 標記為異常，不納入排行榜與升級獎勵
+// 伺服器端重新計算 WPM、Raw WPM 與準確率，防止客戶端竄改分數
 $totalChars = $correctChars + $errorChars;
+$minutes = max(0.0166, $durationMs / 60000.0);
+$serverWpm = round(($correctChars / 5.0) / $minutes, 2);
+$serverRawWpm = round(($totalChars / 5.0) / $minutes, 2);
+$serverAccuracy = $totalChars > 0 ? round(($correctChars / $totalChars) * 100.0, 2) : 0.0;
+
+$mismatchFlag = (abs($wpm - $serverWpm) > 25.0 || abs($accuracy - $serverAccuracy) > 15.0);
+$wpm = max(0.0, $serverWpm);
+$rawWpm = max(0.0, $serverRawWpm);
+$accuracy = max(0.0, min(100.0, $serverAccuracy));
+
+// 基礎防作弊初篩：WPM 超過 220、平均單鍵間隔 < 28ms 或數值與伺服器計算差異過大標記為異常
 $avgKeyMs = $totalChars > 0 ? ($durationMs / $totalChars) : 9999.0;
-$isFlagged = ($wpm > 220.0 || $rawWpm > 260.0 || ($totalChars >= 25 && $avgKeyMs < 28.0)) ? 1 : 0;
+$isFlagged = ($mismatchFlag || $wpm > 220.0 || $rawWpm > 260.0 || ($totalChars >= 25 && $avgKeyMs < 28.0)) ? 1 : 0;
 
 $pdo = getDb();
 $pdo->beginTransaction();

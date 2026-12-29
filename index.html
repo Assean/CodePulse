@@ -26,15 +26,40 @@
       cursor: grabbing;
     }
     .glass-panel {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
     .view-pill.active {
       background: rgba(34, 211, 238, 0.18);
       color: #22D3EE;
       border-color: rgba(34, 211, 238, 0.55);
+    }
+    .sandbox-box.focused {
+      border-color: rgba(34, 211, 238, 0.7);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    }
+    @keyframes flashSuccess {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      100% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    }
+    .flash-ok {
+      animation: flashSuccess 0.55s ease-out;
+    }
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
     }
   </style>
 </head>
@@ -62,7 +87,7 @@
 
   <main class="flex-1 w-full">
 
-    <!-- Live Announcement Strip (shown only when API returns active announcements) -->
+    <!-- Live Announcement Strip -->
     <div id="ann-strip" class="hidden w-full bg-cyan-500/10 border-b border-cyan-500/25">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
         <span class="px-2 py-0.5 rounded bg-[#22D3EE] text-[#0F172A] font-bold text-[11px]">公告</span>
@@ -71,20 +96,17 @@
       </div>
     </div>
 
-    <!-- Phase 6: Interactive 3D Orbit Entry Hero -->
+    <!-- Interactive 3D Hero + Live Playable Typing Sandbox -->
     <section class="hero-3d-shell flex items-center">
-      <!-- Full-bleed Pure Canvas 3D Scene (zero external CDN dependency) -->
       <canvas id="scene3d" class="absolute inset-0 w-full h-full z-0" aria-label="CodePulse 3D 軌道星系互動視圖"></canvas>
-
-      <!-- Subtle grid overlay -->
       <div class="pointer-events-none absolute inset-0 z-0 opacity-[0.06]" style="background-image: linear-gradient(rgba(34,211,238,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.8) 1px, transparent 1px); background-size: 48px 48px;"></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
-        <!-- Left Brand Hero Copy -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pointer-events-none">
+        <!-- Left Copy & 3D Controls -->
         <div class="lg:col-span-6 flex flex-col items-start gap-5 pointer-events-auto">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-mono-code text-[#22D3EE]">
             <span class="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse"></span>
-            3D Track Explorer • 570 題完整題庫
+            Interactive 3D • 570 題完整題庫
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#E2E8F0] leading-[1.12]">
@@ -93,10 +115,9 @@
           </h1>
 
           <p class="text-base sm:text-lg text-[#94A3B8] max-w-xl leading-relaxed">
-            拖曳右側 3D 軌道模型或點擊節點，直接進入 <strong class="text-[#E2E8F0] font-semibold">PHP、Python、C#</strong> 語法與 <strong class="text-[#E2E8F0] font-semibold">英文 1200／7000 單</strong> 訓練，還能與好友開房即時 1v1 對戰。
+            直接點擊右側互動框就能<strong class="text-[#E2E8F0] font-semibold">現場試打</strong>！也能拖曳 3D 星系切換 <strong class="text-[#E2E8F0] font-semibold">PHP、Python、C#</strong> 與 <strong class="text-[#E2E8F0] font-semibold">英文 1200／7000 單</strong>。
           </p>
 
-          <!-- Primary CTA -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="./practice.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-base shadow-xl shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
               <span>開始使用</span>
@@ -116,18 +137,21 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
-            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 免註冊即刻練習</span>
-            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 零外部 3D CDN 負載</span>
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 免註冊現場試打</span>
+            <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 支援手機與桌機</span>
             <span class="flex items-center gap-1.5"><span class="text-[#10B981]">✓</span> 100% 免費</span>
           </div>
         </div>
 
-        <!-- Right Floating Selected 3D Node Inspector Card -->
-        <div class="lg:col-span-6 flex flex-col items-end justify-end min-h-[260px] lg:min-h-[420px]">
-          <div id="node-card" class="glass-panel rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl shadow-black/40 pointer-events-auto transition-all">
+        <!-- Right Interactive Mini Typing Sandbox + 3D Node Inspector -->
+        <div class="lg:col-span-6 flex flex-col items-stretch lg:items-end justify-center">
+          <div id="node-card" class="glass-panel rounded-3xl p-5 sm:p-6 w-full max-w-md shadow-2xl shadow-black/40 pointer-events-auto transition-all">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span id="node-badge" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-[#22D3EE] border border-cyan-500/30">code • 110 詞</span>
-              <span class="text-[11px] text-[#64748B] font-mono-code">拖曳畫面旋轉視角</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btn-sfx" class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700/60 text-[#94A3B8] hover:text-[#22D3EE] transition-colors">音效開</button>
+                <button type="button" id="btn-next-word" class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800/80 border border-slate-700/60 text-[#94A3B8] hover:text-[#22D3EE] transition-colors">換一題</button>
+              </div>
             </div>
 
             <div class="flex items-baseline justify-between gap-2">
@@ -135,23 +159,38 @@
               <span id="node-sub" class="text-xs font-mono-code text-[#94A3B8]">PHP 常用語法</span>
             </div>
 
-            <p id="node-desc" class="text-sm text-[#94A3B8] mt-2 leading-relaxed">
+            <p id="node-desc" class="text-xs sm:text-sm text-[#94A3B8] mt-1.5 leading-relaxed">
               流程控制、陣列、字串處理、例外與 OOP 常用關鍵字。
             </p>
 
-            <!-- Live mini typing preview inside inspector -->
-            <div class="mt-4 px-4 py-3 rounded-2xl bg-[#0F172A]/85 border border-slate-700/60 flex items-center justify-between gap-3">
-              <span id="demo-word" class="font-mono-code text-xl font-bold text-[#E2E8F0]">foreach</span>
-              <span id="demo-gloss" class="text-xs text-[#94A3B8]">遍歷陣列</span>
+            <!-- Playable Typing Box -->
+            <div id="sandbox-box" class="sandbox-box mt-4 px-4 py-5 rounded-2xl bg-[#0F172A]/90 border border-slate-700/70 cursor-text transition-all text-center relative">
+              <input id="sandbox-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="首頁試打輸入框" class="absolute inset-0 w-full h-full opacity-0 cursor-text" />
+              <div id="sandbox-word" class="font-mono-code text-3xl sm:text-4xl font-bold tracking-wide select-none min-h-[44px] flex items-center justify-center"></div>
+              <div id="sandbox-gloss" class="mt-2 text-sm text-[#94A3B8] font-medium">遍歷陣列</div>
+              <div id="sandbox-hint" class="mt-2 text-[11px] font-mono-code text-[#64748B]">點擊此區直接打字體驗 • 空白鍵或輸完自動換題</div>
+            </div>
+
+            <!-- Live Sandbox Telemetry -->
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center font-mono-code">
+              <div class="rounded-xl bg-[#0F172A]/60 border border-slate-800/80 py-2">
+                <div class="text-[10px] text-[#64748B]">LIVE WPM</div>
+                <div id="sb-wpm" class="text-base font-bold text-[#22D3EE]">0</div>
+              </div>
+              <div class="rounded-xl bg-[#0F172A]/60 border border-slate-800/80 py-2">
+                <div class="text-[10px] text-[#64748B]">ACC</div>
+                <div id="sb-acc" class="text-base font-bold text-[#10B981]">100%</div>
+              </div>
+              <div class="rounded-xl bg-[#0F172A]/60 border border-slate-800/80 py-2">
+                <div class="text-[10px] text-[#64748B]">COMBO</div>
+                <div id="sb-combo" class="text-base font-bold text-[#F59E0B]">0</div>
+              </div>
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 text-[11px] font-mono-code text-[#94A3B8]">
-                <span>WPM <strong class="text-[#22D3EE]">84+</strong></span>
-                <span>ACC <strong class="text-[#10B981]">98%</strong></span>
-              </div>
+              <span class="text-[11px] text-[#64748B]">拖曳背景可旋轉 3D 軌道</span>
               <a id="node-cta" href="./practice.html?track=php" class="px-4 py-2 rounded-xl bg-[#22D3EE] hover:bg-cyan-300 text-[#0F172A] font-bold text-xs transition-colors">
-                練習此軌道 →
+                完整練習此軌道 →
               </a>
             </div>
           </div>
@@ -159,38 +198,60 @@
       </div>
     </section>
 
+    <!-- Quick Impact Numbers -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-[#1E293B]/75 border border-slate-800/80 rounded-2xl p-5 text-center">
+          <div class="font-mono-code text-3xl font-extrabold text-[#22D3EE]">570</div>
+          <div class="text-xs text-[#94A3B8] mt-1">精選語法與單字詞彙</div>
+        </div>
+        <div class="bg-[#1E293B]/75 border border-slate-800/80 rounded-2xl p-5 text-center">
+          <div class="font-mono-code text-3xl font-extrabold text-[#10B981]">5</div>
+          <div class="text-xs text-[#94A3B8] mt-1">獨立 JSON 訓練軌道</div>
+        </div>
+        <div class="bg-[#1E293B]/75 border border-slate-800/80 rounded-2xl p-5 text-center">
+          <div class="font-mono-code text-3xl font-extrabold text-[#F59E0B]">1v1</div>
+          <div class="text-xs text-[#94A3B8] mt-1">同題種子即時對戰</div>
+        </div>
+        <div class="bg-[#1E293B]/75 border border-slate-800/80 rounded-2xl p-5 text-center">
+          <div class="font-mono-code text-3xl font-extrabold text-[#E2E8F0]">$0</div>
+          <div class="text-xs text-[#94A3B8] mt-1">100% 免費免綁卡</div>
+        </div>
+      </div>
+    </section>
+
     <!-- Five Tracks Showcase -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/70">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/70">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0]">五大內建訓練軌道（共 570 題）</h2>
-          <p class="text-sm text-[#94A3B8] mt-1">一軌道一輕量 JSON 題庫，載入一次即可本機極速洗牌開局。</p>
+          <p class="text-sm text-[#94A3B8] mt-1">點擊任意軌道即可直接載入專屬題庫開始練習。</p>
         </div>
         <a href="./practice.html" class="text-sm text-[#22D3EE] hover:underline font-medium">進入練習 →</a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <a href="./practice.html?track=php" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+        <a href="./practice.html?track=php" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all hover:-translate-y-0.5">
           <div class="flex items-center justify-between font-mono-code text-xs text-[#22D3EE] mb-2"><span>code</span><span>110 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">PHP</div>
           <p class="text-xs text-[#94A3B8] mt-1">流程控制、例外處理、陣列與 OOP 語法</p>
         </a>
-        <a href="./practice.html?track=python" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+        <a href="./practice.html?track=python" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all hover:-translate-y-0.5">
           <div class="flex items-center justify-between font-mono-code text-xs text-[#22D3EE] mb-2"><span>code</span><span>110 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">Python</div>
           <p class="text-xs text-[#94A3B8] mt-1">函式、模組匯入、資料型別與非同步語法</p>
         </a>
-        <a href="./practice.html?track=csharp" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all">
+        <a href="./practice.html?track=csharp" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#22D3EE]/50 rounded-2xl p-5 transition-all hover:-translate-y-0.5">
           <div class="flex items-center justify-between font-mono-code text-xs text-[#22D3EE] mb-2"><span>code</span><span>110 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">C#</div>
           <p class="text-xs text-[#94A3B8] mt-1">修飾詞、Task 非同步、LINQ 與常見關鍵字</p>
         </a>
-        <a href="./practice.html?track=en_1200" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
+        <a href="./practice.html?track=en_1200" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all hover:-translate-y-0.5">
           <div class="flex items-center justify-between font-mono-code text-xs text-[#10B981] mb-2"><span>vocab</span><span>120 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">英文 1200</div>
           <p class="text-xs text-[#94A3B8] mt-1">基礎高頻常用單字與簡短中文釋義</p>
         </a>
-        <a href="./practice.html?track=en_7000" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all">
+        <a href="./practice.html?track=en_7000" class="group bg-[#1E293B] hover:bg-[#263449] border border-slate-700/60 hover:border-[#10B981]/50 rounded-2xl p-5 transition-all hover:-translate-y-0.5">
           <div class="flex items-center justify-between font-mono-code text-xs text-[#10B981] mb-2"><span>vocab</span><span>120 詞</span></div>
           <div class="font-bold text-lg text-[#E2E8F0] group-hover:text-white">英文 7000</div>
           <p class="text-xs text-[#94A3B8] mt-1">進階閱讀與英打衝刺常用字彙</p>
@@ -214,8 +275,36 @@
         </div>
         <div class="bg-[#1E293B]/80 border border-slate-700/60 rounded-2xl p-6">
           <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-[#F59E0B] flex items-center justify-center font-mono-code font-bold mb-4">PR</div>
-          <h3 class="font-bold text-lg text-[#E2E8F0] mb-2">配速游標與雲端排行</h3>
-          <p class="text-sm text-[#94A3B8] leading-relaxed">訪客可先存本機紀錄；登入後一鍵同步 PR、累積 XP 段位並挑戰全站 Top 50 排行榜。</p>
+          <h3 class="font-bold text-lg text-[#E2E8F0] mb-2">伺服器防作弊與排行</h3>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">成績由後端重新計算 WPM 與準確率並篩除異常值，搭配 PR 配速游標與 Top 50 排行榜。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ Accordion -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/70">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#E2E8F0] mb-6 text-center">常見問題</h2>
+      <div class="space-y-3" id="faq-list">
+        <div class="faq-item bg-[#1E293B]/75 border border-slate-700/60 rounded-2xl overflow-hidden" data-open="true">
+          <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-[#E2E8F0]">
+            <span>需要註冊帳號才能練習嗎？</span>
+            <svg class="faq-chevron w-4 h-4 text-[#22D3EE] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#94A3B8] leading-relaxed">不需要。訪客可直接練習並將個人最佳成績（PR）儲存在瀏覽器本機；登入帳號後可一鍵同步雲端、累積 XP 等級並參加 1v1 即時對戰。</div></div>
+        </div>
+        <div class="faq-item bg-[#1E293B]/75 border border-slate-700/60 rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-[#E2E8F0]">
+            <span>是否真的完全免費、不用綁定信用卡？</span>
+            <svg class="faq-chevron w-4 h-4 text-[#22D3EE] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#94A3B8] leading-relaxed">是的。全站從主機、資料庫、Google OAuth 登入到 Ably 即時對戰，皆採用免信用卡的免費方案，無隱藏收費。</div></div>
+        </div>
+        <div class="faq-item bg-[#1E293B]/75 border border-slate-700/60 rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-[#E2E8F0]">
+            <span>如何確保排行榜公平性？</span>
+            <svg class="faq-chevron w-4 h-4 text-[#22D3EE] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#94A3B8] leading-relaxed">每次提交成績時，後端 API 會重新依據正確字元數、錯誤字元數與耗時計算 WPM 與準確率，並自動標記異常紀錄，防止竄改數據上榜。</div></div>
         </div>
       </div>
     </section>
@@ -252,90 +341,168 @@
     (() => {
       "use strict";
 
-      // ---------- Track metadata for 3D orbit nodes ----------
+      // ---------- Track metadata & sample decks for interactive sandbox ----------
       const trackNodes = [
         {
-          id: "php",
-          label: "PHP",
-          full: "PHP 常用語法",
-          type: "code",
-          count: 110,
-          color: "#22D3EE",
+          id: "php", label: "PHP", full: "PHP 常用語法", type: "code", count: 110, color: "#22D3EE",
           desc: "流程控制、陣列、字串處理、例外與 OOP 常用關鍵字。",
-          sample: "foreach",
-          gloss: "遍歷陣列",
-          lon: 0.0,
-          lat: 0.35
+          words: [
+            { term: "foreach", gloss: "遍歷陣列" },
+            { term: "function", gloss: "宣告函式" },
+            { term: "interface", gloss: "定義介面" },
+            { term: "namespace", gloss: "命名空間" },
+            { term: "coalesce", gloss: "空值合併" }
+          ],
+          lon: 0.0, lat: 0.35
         },
         {
-          id: "python",
-          label: "Python",
-          full: "Python 常用語法",
-          type: "code",
-          count: 110,
-          color: "#38BDF8",
+          id: "python", label: "Python", full: "Python 常用語法", type: "code", count: 110, color: "#38BDF8",
           desc: "函式定義、模組匯入、型別標註、生成式與非同步語法。",
-          sample: "except",
-          gloss: "捕捉例外",
-          lon: 1.25,
-          lat: -0.25
+          words: [
+            { term: "except", gloss: "捕捉例外" },
+            { term: "lambda", gloss: "匿名函式" },
+            { term: "import", gloss: "匯入模組" },
+            { term: "return", gloss: "回傳結果" },
+            { term: "yield", gloss: "產生器回傳" }
+          ],
+          lon: 1.25, lat: -0.25
         },
         {
-          id: "csharp",
-          label: "C#",
-          full: "C# 常用語法",
-          type: "code",
-          count: 110,
-          color: "#818CF8",
+          id: "csharp", label: "C#", full: "C# 常用語法", type: "code", count: 110, color: "#818CF8",
           desc: "修飾詞、Task 非同步、LINQ 查詢與泛型限制關鍵字。",
-          sample: "await",
-          gloss: "等待工作完成",
-          lon: 2.55,
-          lat: 0.42
+          words: [
+            { term: "await", gloss: "等待工作完成" },
+            { term: "async", gloss: "非同步方法" },
+            { term: "override", gloss: "覆寫成員" },
+            { term: "Where", gloss: "LINQ 條件篩選" },
+            { term: "readonly", gloss: "唯讀欄位" }
+          ],
+          lon: 2.55, lat: 0.42
         },
         {
-          id: "en_1200",
-          label: "英文 1200",
-          full: "英文基礎 1200 單",
-          type: "vocab",
-          count: 120,
-          color: "#10B981",
+          id: "en_1200", label: "英文 1200", full: "英文基礎 1200 單", type: "vocab", count: 120, color: "#10B981",
           desc: "高頻基礎英文單字搭配極簡中文釋義，快速拉升英打穩定度。",
-          sample: "balance",
-          gloss: "平衡",
-          lon: 3.9,
-          lat: -0.35
+          words: [
+            { term: "balance", gloss: "平衡" },
+            { term: "bridge", gloss: "橋樑" },
+            { term: "clever", gloss: "聰明的" },
+            { term: "effort", gloss: "努力" },
+            { term: "modern", gloss: "現代的" }
+          ],
+          lon: 3.9, lat: -0.35
         },
         {
-          id: "en_7000",
-          label: "英文 7000",
-          full: "英文進階 7000 單",
-          type: "vocab",
-          count: 120,
-          color: "#F59E0B",
+          id: "en_7000", label: "英文 7000", full: "英文進階 7000 單", type: "vocab", count: 120, color: "#F59E0B",
           desc: "進階閱讀與技術文件常見字彙，強化長字拼寫與節奏。",
-          sample: "benchmark",
-          gloss: "基準、標竿",
-          lon: 5.1,
-          lat: 0.18
+          words: [
+            { term: "benchmark", gloss: "基準、標竿" },
+            { term: "accurate", gloss: "準確的" },
+            { term: "optimize", gloss: "最佳化" },
+            { term: "resilient", gloss: "有韌性的" },
+            { term: "strategy", gloss: "策略" }
+          ],
+          lon: 5.1, lat: 0.18
         }
       ];
 
-      // Inspector DOM
+      // ---------- Tiny Web Audio click SFX (zero external asset) ----------
+      let sfxEnabled = true;
+      let audioCtx = null;
+      function playKeySound(ok = true) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = ok ? "triangle" : "sawtooth";
+          osc.frequency.setValueAtTime(ok ? 520 : 180, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(ok ? 190 : 95, audioCtx.currentTime + 0.045);
+          gain.gain.setValueAtTime(ok ? 0.07 : 0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.055);
+        } catch (_) {}
+      }
+
+      // ---------- Interactive Typing Sandbox ----------
       const elBadge = document.getElementById("node-badge");
       const elTitle = document.getElementById("node-title");
       const elSub = document.getElementById("node-sub");
       const elDesc = document.getElementById("node-desc");
       const elCta = document.getElementById("node-cta");
-      const elDemoWord = document.getElementById("demo-word");
-      const elDemoGloss = document.getElementById("demo-gloss");
+      const elBox = document.getElementById("sandbox-box");
+      const elInput = document.getElementById("sandbox-input");
+      const elWord = document.getElementById("sandbox-word");
+      const elGloss = document.getElementById("sandbox-gloss");
+      const elWpm = document.getElementById("sb-wpm");
+      const elAcc = document.getElementById("sb-acc");
+      const elCombo = document.getElementById("sb-combo");
+      const elBtnSfx = document.getElementById("btn-sfx");
+      const elBtnNext = document.getElementById("btn-next-word");
 
-      let selectedId = "php";
+      let currentTrack = trackNodes[0];
+      let wordIdx = 0;
+      let startTime = 0;
+      let correctTotal = 0;
+      let errorTotal = 0;
+      let combo = 0;
+      let selectedId = currentTrack.id;
       let activeFilter = "all";
       let autoOrbit = true;
 
+      function renderSandboxWord() {
+        const cur = currentTrack.words[wordIdx];
+        const typed = elInput.value;
+        elGloss.textContent = cur.gloss;
+        elWord.innerHTML = "";
+        for (let i = 0; i < cur.term.length; i++) {
+          const span = document.createElement("span");
+          span.textContent = cur.term[i];
+          if (i < typed.length) {
+            span.className = typed[i] === cur.term[i] ? "text-[#22D3EE]" : "text-[#F43F5E] underline";
+          } else {
+            span.className = "text-[#64748B]";
+          }
+          elWord.appendChild(span);
+        }
+        if (typed.length === cur.term.length) {
+          // caret at end
+          const c = document.createElement("span");
+          c.className = "caret-bar";
+          elWord.appendChild(c);
+        }
+      }
+
+      function updateTelemetry() {
+        const total = correctTotal + errorTotal;
+        const acc = total > 0 ? Math.round((correctTotal / total) * 100) : 100;
+        elAcc.textContent = `${acc}%`;
+        elCombo.textContent = String(combo);
+        if (startTime > 0) {
+          const min = Math.max(0.0166, (Date.now() - startTime) / 60000);
+          elWpm.textContent = String(Math.round((correctTotal / 5) / min));
+        }
+      }
+
+      function nextSandboxWord(flash = false) {
+        wordIdx = (wordIdx + 1) % currentTrack.words.length;
+        elInput.value = "";
+        if (flash) {
+          elBox.classList.remove("flash-ok");
+          void elBox.offsetWidth;
+          elBox.classList.add("flash-ok");
+        }
+        renderSandboxWord();
+      }
+
       function selectNode(node) {
+        currentTrack = node;
         selectedId = node.id;
+        wordIdx = 0;
+        elInput.value = "";
         elBadge.textContent = `${node.type} • ${node.count} 詞`;
         elBadge.style.color = node.color;
         elBadge.style.borderColor = `${node.color}55`;
@@ -343,11 +510,69 @@
         elTitle.textContent = node.label;
         elSub.textContent = node.full;
         elDesc.textContent = node.desc;
-        elDemoWord.textContent = node.sample;
-        elDemoGloss.textContent = node.gloss;
         elCta.href = `./practice.html?track=${encodeURIComponent(node.id)}`;
+        renderSandboxWord();
       }
       selectNode(trackNodes[0]);
+
+      elBox.addEventListener("click", () => elInput.focus());
+      elInput.addEventListener("focus", () => elBox.classList.add("focused"));
+      elInput.addEventListener("blur", () => elBox.classList.remove("focused"));
+
+      elInput.addEventListener("input", () => {
+        const cur = currentTrack.words[wordIdx];
+        const val = elInput.value;
+        if (!startTime && val.length > 0) startTime = Date.now();
+
+        if (val.endsWith(" ")) {
+          nextSandboxWord(false);
+          return;
+        }
+
+        const i = val.length - 1;
+        if (i >= 0 && i < cur.term.length) {
+          const isOk = val[i] === cur.term[i];
+          playKeySound(isOk);
+          if (isOk) {
+            correctTotal++;
+            combo++;
+          } else {
+            errorTotal++;
+            combo = 0;
+          }
+          updateTelemetry();
+        }
+
+        if (val.length >= cur.term.length) {
+          if (val === cur.term) {
+            setTimeout(() => nextSandboxWord(true), 120);
+          } else {
+            elInput.value = val.slice(0, cur.term.length);
+          }
+        }
+        renderSandboxWord();
+      });
+
+      elBtnSfx.addEventListener("click", () => {
+        sfxEnabled = !sfxEnabled;
+        elBtnSfx.textContent = sfxEnabled ? "音效開" : "音效關";
+        elBtnSfx.classList.toggle("text-[#94A3B8]", sfxEnabled);
+        elBtnSfx.classList.toggle("text-[#64748B]", !sfxEnabled);
+      });
+
+      elBtnNext.addEventListener("click", () => {
+        nextSandboxWord(false);
+        elInput.focus();
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const open = item.getAttribute("data-open") === "true";
+          item.setAttribute("data-open", open ? "false" : "true");
+        });
+      });
 
       // Filter pills
       document.querySelectorAll(".view-pill").forEach(btn => {
@@ -384,7 +609,6 @@
       resize();
       window.addEventListener("resize", resize);
 
-      // Build Fibonacci sphere dots
       const sphereDots = [];
       const dotCount = 170;
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -395,7 +619,6 @@
         sphereDots.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
       }
 
-      // Compute 3D coords for track nodes
       trackNodes.forEach(n => {
         const radius = 1.26;
         n.bx = Math.cos(n.lat) * Math.cos(n.lon) * radius;
@@ -405,7 +628,7 @@
 
       let rotY = -0.45, rotX = 0.22;
       let velY = 0, velX = 0;
-      let dragging = false, lastX = 0, lastY = 0;
+      let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
       let projectedNodes = [];
 
       function rotatePoint(x, y, z, rx, ry) {
@@ -426,8 +649,8 @@
       canvas.addEventListener("pointerdown", e => {
         dragging = true;
         const p = pointerPos(e);
-        lastX = p.x;
-        lastY = p.y;
+        lastX = downX = p.x;
+        lastY = downY = p.y;
         canvas.setPointerCapture(e.pointerId);
       });
 
@@ -443,7 +666,6 @@
           lastX = p.x;
           lastY = p.y;
         } else {
-          // Hover cursor check
           const hit = projectedNodes.find(pn => pn.visible && Math.hypot(p.x - pn.sx, p.y - pn.sy) < pn.hitR);
           canvas.style.cursor = hit ? "pointer" : "grab";
         }
@@ -451,7 +673,7 @@
 
       canvas.addEventListener("pointerup", e => {
         const p = pointerPos(e);
-        const moved = Math.hypot(p.x - lastX, p.y - lastY);
+        const moved = Math.hypot(p.x - downX, p.y - downY);
         dragging = false;
         if (moved < 6) {
           const hit = projectedNodes.find(pn => pn.visible && Math.hypot(p.x - pn.sx, p.y - pn.sy) < pn.hitR);
@@ -473,12 +695,11 @@
         }
 
         const isWide = width >= 1024;
-        const cx = isWide ? width * 0.67 : width * 0.5;
-        const cy = isWide ? height * 0.48 : height * 0.52;
-        const baseR = Math.min(width, height) * (isWide ? 0.29 : 0.34);
+        const cx = isWide ? width * 0.56 : width * 0.5;
+        const cy = isWide ? height * 0.5 : height * 0.42;
+        const baseR = Math.min(width, height) * (isWide ? 0.34 : 0.36);
         const fov = 3.4;
 
-        // Draw orbital rings
         ctx.save();
         ctx.strokeStyle = "rgba(34, 211, 238, 0.14)";
         ctx.lineWidth = 1;
@@ -497,14 +718,12 @@
         }
         ctx.restore();
 
-        // Draw inner particle globe
         const pts = sphereDots.map(d => {
           const rp = rotatePoint(d.x, d.y, d.z, rotX, rotY);
           const scale = fov / (fov + rp.z);
           return { sx: cx + rp.x * baseR * scale, sy: cy + rp.y * baseR * scale, z: rp.z, scale };
         });
 
-        // Subtle connecting lines between front dots
         ctx.lineWidth = 0.6;
         for (let i = 0; i < pts.length; i += 3) {
           const a = pts[i];
@@ -533,23 +752,13 @@
           ctx.fill();
         }
 
-        // Draw 5 interactive track nodes
         projectedNodes = trackNodes.map(node => {
           const visible = activeFilter === "all" || node.type === activeFilter;
           const rp = rotatePoint(node.bx, node.by, node.bz, rotX, rotY);
           const scale = fov / (fov + rp.z);
-          return {
-            node,
-            visible,
-            sx: cx + rp.x * baseR * scale,
-            sy: cy + rp.y * baseR * scale,
-            z: rp.z,
-            scale,
-            hitR: 34 * scale
-          };
+          return { node, visible, sx: cx + rp.x * baseR * scale, sy: cy + rp.y * baseR * scale, z: rp.z, scale, hitR: 34 * scale };
         }).sort((a, b) => b.z - a.z);
 
-        // Connect visible nodes to center core
         for (const pn of projectedNodes) {
           if (!pn.visible) continue;
           ctx.strokeStyle = `${pn.node.color}40`;
@@ -567,20 +776,17 @@
           ctx.save();
           ctx.globalAlpha = depthAlpha;
 
-          // Glow ring
           const r = (isSel ? 11 : 7) * pn.scale;
           ctx.fillStyle = `${pn.node.color}30`;
           ctx.beginPath();
           ctx.arc(pn.sx, pn.sy, r * 2.1, 0, Math.PI * 2);
           ctx.fill();
 
-          // Core dot
           ctx.fillStyle = pn.node.color;
           ctx.beginPath();
           ctx.arc(pn.sx, pn.sy, r, 0, Math.PI * 2);
           ctx.fill();
 
-          // Floating label chip
           const label = pn.node.label;
           ctx.font = `600 ${Math.round(12 * pn.scale)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
           const tw = ctx.measureText(label).width;

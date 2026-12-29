@@ -283,7 +283,7 @@
       });
 
       document.getElementById("btn-logout").addEventListener("click", async () => {
-        await fetch("./api/auth/logout.php", { method: "POST" });
+        await fetch("./api/auth/logout.php", { method: "POST", headers: { "X-CSRF-Token": csrfToken } });
         showBanner("已登出帳號。", "info");
         loadMe();
       });

@@ -210,6 +210,12 @@ $role = $isAuthorized ? (string)$user['role'] : '';
       const ACTOR_ROLE = <?= json_encode($role) ?>;
       const toast = document.getElementById("admin-toast");
 
+      function esc(str) {
+        return String(str ?? "").replace(/[&<>"']/g, s => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+      }
+
       function notify(msg, isErr = false) {
         toast.textContent = msg;
         toast.className = `mb-4 p-3 rounded-xl text-sm border ${isErr ? "bg-rose-500/15 border-rose-500/40 text-rose-300" : "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"}`;
@@ -275,10 +281,10 @@ $role = $isAuthorized ? (string)$user['role'] : '';
             const tr = document.createElement("tr");
             const nextStatus = u.status === "active" ? "suspended" : "active";
             tr.innerHTML = `
-              <td class="py-2.5 pr-3 font-mono-code text-[#94A3B8]">#${u.id}</td>
+              <td class="py-2.5 pr-3 font-mono-code text-[#94A3B8]">#${Number(u.id)}</td>
               <td class="py-2.5 px-3"><div class="font-semibold text-[#E2E8F0]"></div><div class="text-xs text-[#64748B]"></div></td>
-              <td class="py-2.5 px-3 font-mono-code text-xs text-[#22D3EE]">${u.role}</td>
-              <td class="py-2.5 px-3 text-xs"><span class="px-2 py-0.5 rounded-full ${u.status === "active" ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${u.status}</span></td>
+              <td class="py-2.5 px-3 font-mono-code text-xs text-[#22D3EE]">${esc(u.role)}</td>
+              <td class="py-2.5 px-3 text-xs"><span class="px-2 py-0.5 rounded-full ${u.status === "active" ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${esc(u.status)}</span></td>
               <td class="py-2.5 pl-3 text-right space-x-2"></td>
             `;
             tr.querySelector("div.font-semibold").textContent = u.display_name;
@@ -328,7 +334,7 @@ $role = $isAuthorized ? (string)$user['role'] : '';
             const tr = document.createElement("tr");
             tr.innerHTML = `
               <td class="py-2.5 pr-3 font-sans text-[#E2E8F0]"></td>
-              <td class="py-2.5 px-3 text-[#94A3B8]">${r.track_id} / ${r.mode}:${r.mode_value}</td>
+              <td class="py-2.5 px-3 text-[#94A3B8]">${esc(r.track_id)} / ${esc(r.mode)}:${Number(r.mode_value)}</td>
               <td class="py-2.5 px-3 text-right text-[#22D3EE] font-bold">${Number(r.wpm).toFixed(1)}</td>
               <td class="py-2.5 px-3 text-right text-[#E2E8F0]">${Number(r.accuracy).toFixed(1)}%</td>
               <td class="py-2.5 px-3">${Number(r.is_flagged) === 1 ? '<span class="text-rose-400">異常</span>' : '<span class="text-emerald-400">正常</span>'}</td>
@@ -374,7 +380,7 @@ $role = $isAuthorized ? (string)$user['role'] : '';
               <div>
                 <div class="font-bold text-[#E2E8F0]"></div>
                 <p class="text-xs text-[#94A3B8] mt-1"></p>
-                <div class="text-[11px] text-[#64748B] mt-2">${a.created_at}</div>
+                <div class="text-[11px] text-[#64748B] mt-2">${esc(a.created_at)}</div>
               </div>
               <button type="button" class="self-start px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs">刪除</button>
             `;
@@ -400,10 +406,10 @@ $role = $isAuthorized ? (string)$user['role'] : '';
           d.logs.forEach(l => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
-              <td class="py-2 pr-3 text-[#64748B]">${l.created_at}</td>
+              <td class="py-2 pr-3 text-[#64748B]">${esc(l.created_at)}</td>
               <td class="py-2 px-3 font-sans text-[#E2E8F0]"></td>
-              <td class="py-2 px-3 text-[#22D3EE]">${l.action}</td>
-              <td class="py-2 px-3 text-[#94A3B8]">${l.target_type}#${l.target_id || ""}</td>
+              <td class="py-2 px-3 text-[#22D3EE]">${esc(l.action)}</td>
+              <td class="py-2 px-3 text-[#94A3B8]">${esc(l.target_type)}#${esc(l.target_id || "")}</td>
               <td class="py-2 pl-3 text-[#64748B] max-w-xs truncate"></td>
             `;
             tr.querySelector("td:nth-child(2)").textContent = l.actor_name || "-";

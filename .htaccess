@@ -6,15 +6,21 @@ AddDefaultCharset UTF-8
 # 禁止瀏覽目錄清單
 Options -Indexes
 
-# 禁止外部直接存取敏感資料夾（預留給 Phase 2~4）
+# 禁止外部直接存取敏感資料夾
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^(includes|scripts|sql)(/|$) - [F,L,NC]
 </IfModule>
 
-# 保護設定檔與隱藏檔
-<FilesMatch "^(\.htaccess|\.gitignore|config\.php)$">
-  Require all denied
+# 保護設定檔、SQL 與隱藏檔
+<FilesMatch "^(\.htaccess|\.gitignore|\.env|config\.php|config\.example\.php|.*\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
 </FilesMatch>
 
 # Gzip 壓縮（降低流量並加速 JSON 載入）
@@ -31,7 +37,13 @@ Options -Indexes
   ExpiresByType application/json "access plus 1 day"
 </IfModule>
 
+# HTTP 安全標頭與快取控制
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
   <FilesMatch "\.(css|js|svg)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>

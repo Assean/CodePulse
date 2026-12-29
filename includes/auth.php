@@ -188,7 +188,7 @@ function verifyGoogleIdToken(string $idToken, string $expectedClientId): ?array
             $raw = $res;
         }
     } elseif (ini_get('allow_url_fopen')) {
-        $ctx = stream_context_create(['http' => ['timeout' => 8]]);
+        $ctx = stream_context_create(['http' => ['timeout' => 8], 'ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
         $res = @file_get_contents($url, false, $ctx);
         if ($res !== false) {
             $raw = $res;

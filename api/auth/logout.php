@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(['ok' => false, 'error' => '不支援的 HTTP 方法'], 405);
 }
 
+verifyCsrf();
 startSecureSession();
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {
