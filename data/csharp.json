@@ -4,8 +4,8 @@
     "name": "C#",
     "full_name": "C# 常用語法",
     "track_type": "code",
-    "version": "1.0.0",
-    "updated_at": "2026-12-28"
+    "version": "1.1.0",
+    "updated_at": "2026-12-29"
   },
   "items": [
     {
@@ -287,6 +287,496 @@
       "gloss": "禁止再繼承",
       "category": "oop",
       "level": 3
+    },
+    {
+      "id": 41,
+      "term": "if",
+      "gloss": "條件判斷",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 42,
+      "term": "else",
+      "gloss": "否則執行",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 43,
+      "term": "case",
+      "gloss": "分支比對值",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 44,
+      "term": "default",
+      "gloss": "預設分支或值",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 45,
+      "term": "for",
+      "gloss": "計數迴圈",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 46,
+      "term": "do",
+      "gloss": "先做再判迴圈",
+      "category": "loop",
+      "level": 1
+    },
+    {
+      "id": 47,
+      "term": "goto",
+      "gloss": "跳轉標籤位置",
+      "category": "control",
+      "level": 3
+    },
+    {
+      "id": 48,
+      "term": "yield",
+      "gloss": "迭代器輸出",
+      "category": "func",
+      "level": 3
+    },
+    {
+      "id": 49,
+      "term": "int",
+      "gloss": "整數型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 50,
+      "term": "long",
+      "gloss": "長整數型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 51,
+      "term": "short",
+      "gloss": "短整數型別",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 52,
+      "term": "byte",
+      "gloss": "位元組型別",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 53,
+      "term": "float",
+      "gloss": "單精度浮點",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 54,
+      "term": "double",
+      "gloss": "雙精度浮點",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 55,
+      "term": "decimal",
+      "gloss": "高精度十進位",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 56,
+      "term": "char",
+      "gloss": "單一字元型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 57,
+      "term": "object",
+      "gloss": "根物件型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 58,
+      "term": "dynamic",
+      "gloss": "動態型別",
+      "category": "type",
+      "level": 3
+    },
+    {
+      "id": 59,
+      "term": "enum",
+      "gloss": "列舉型別",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 60,
+      "term": "delegate",
+      "gloss": "委派函式指標",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 61,
+      "term": "event",
+      "gloss": "事件宣告",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 62,
+      "term": "new",
+      "gloss": "建立物件實例",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 63,
+      "term": "this",
+      "gloss": "指向目前實體",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 64,
+      "term": "base",
+      "gloss": "存取父類成員",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 65,
+      "term": "null",
+      "gloss": "空參考值",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 66,
+      "term": "true",
+      "gloss": "布林真值",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 67,
+      "term": "false",
+      "gloss": "布林假值",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 68,
+      "term": "is",
+      "gloss": "型別模式檢查",
+      "category": "operator",
+      "level": 2
+    },
+    {
+      "id": 69,
+      "term": "as",
+      "gloss": "安全型別轉換",
+      "category": "operator",
+      "level": 2
+    },
+    {
+      "id": 70,
+      "term": "typeof",
+      "gloss": "取得執行期型",
+      "category": "reflection",
+      "level": 2
+    },
+    {
+      "id": 71,
+      "term": "nameof",
+      "gloss": "取識別符名稱",
+      "category": "core",
+      "level": 2
+    },
+    {
+      "id": 72,
+      "term": "sizeof",
+      "gloss": "取得型別位元",
+      "category": "core",
+      "level": 3
+    },
+    {
+      "id": 73,
+      "term": "ref",
+      "gloss": "傳參考修飾詞",
+      "category": "param",
+      "level": 2
+    },
+    {
+      "id": 74,
+      "term": "out",
+      "gloss": "輸出參數修飾",
+      "category": "param",
+      "level": 2
+    },
+    {
+      "id": 75,
+      "term": "in",
+      "gloss": "唯讀參考參數",
+      "category": "param",
+      "level": 3
+    },
+    {
+      "id": 76,
+      "term": "params",
+      "gloss": "可變數量參數",
+      "category": "param",
+      "level": 2
+    },
+    {
+      "id": 77,
+      "term": "get",
+      "gloss": "屬性讀取子",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 78,
+      "term": "set",
+      "gloss": "屬性寫入子",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 79,
+      "term": "init",
+      "gloss": "僅初始化設定",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 80,
+      "term": "partial",
+      "gloss": "部分類別定義",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 81,
+      "term": "extern",
+      "gloss": "外部實作宣告",
+      "category": "modifier",
+      "level": 3
+    },
+    {
+      "id": 82,
+      "term": "lock",
+      "gloss": "執行緒鎖定",
+      "category": "thread",
+      "level": 3
+    },
+    {
+      "id": 83,
+      "term": "checked",
+      "gloss": "啟用溢位檢查",
+      "category": "core",
+      "level": 3
+    },
+    {
+      "id": 84,
+      "term": "unchecked",
+      "gloss": "停用溢位檢查",
+      "category": "core",
+      "level": 3
+    },
+    {
+      "id": 85,
+      "term": "where",
+      "gloss": "泛型條件限制",
+      "category": "generic",
+      "level": 2
+    },
+    {
+      "id": 86,
+      "term": "when",
+      "gloss": "例外篩選條件",
+      "category": "exception",
+      "level": 3
+    },
+    {
+      "id": 87,
+      "term": "required",
+      "gloss": "必填屬性修飾",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 88,
+      "term": "global",
+      "gloss": "全域命名空間",
+      "category": "module",
+      "level": 2
+    },
+    {
+      "id": 89,
+      "term": "ValueTask",
+      "gloss": "輕量非同步值",
+      "category": "async",
+      "level": 3
+    },
+    {
+      "id": 90,
+      "term": "CancellationToken",
+      "gloss": "取消非同步記",
+      "category": "async",
+      "level": 3
+    },
+    {
+      "id": 91,
+      "term": "IEnumerable",
+      "gloss": "可列舉介面",
+      "category": "collection",
+      "level": 2
+    },
+    {
+      "id": 92,
+      "term": "IList",
+      "gloss": "串列介面",
+      "category": "collection",
+      "level": 2
+    },
+    {
+      "id": 93,
+      "term": "HashSet",
+      "gloss": "不重複集合",
+      "category": "collection",
+      "level": 2
+    },
+    {
+      "id": 94,
+      "term": "Queue",
+      "gloss": "先進先出佇列",
+      "category": "collection",
+      "level": 2
+    },
+    {
+      "id": 95,
+      "term": "Stack",
+      "gloss": "後進先出堆疊",
+      "category": "collection",
+      "level": 2
+    },
+    {
+      "id": 96,
+      "term": "StringBuilder",
+      "gloss": "高效字串建構",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 97,
+      "term": "Substring",
+      "gloss": "擷取子字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 98,
+      "term": "Split",
+      "gloss": "分割字串陣列",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 99,
+      "term": "Join",
+      "gloss": "串接字串集合",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 100,
+      "term": "Trim",
+      "gloss": "移除頭尾空白",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 101,
+      "term": "Replace",
+      "gloss": "取代字串內容",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 102,
+      "term": "Contains",
+      "gloss": "檢查是否包含",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 103,
+      "term": "StartsWith",
+      "gloss": "檢查開頭前綴",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 104,
+      "term": "EndsWith",
+      "gloss": "檢查結尾後綴",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 105,
+      "term": "ToList",
+      "gloss": "轉為 List",
+      "category": "linq",
+      "level": 1
+    },
+    {
+      "id": 106,
+      "term": "ToArray",
+      "gloss": "轉為陣列",
+      "category": "linq",
+      "level": 1
+    },
+    {
+      "id": 107,
+      "term": "Any",
+      "gloss": "有無符合元素",
+      "category": "linq",
+      "level": 1
+    },
+    {
+      "id": 108,
+      "term": "All",
+      "gloss": "全部符合條件",
+      "category": "linq",
+      "level": 2
+    },
+    {
+      "id": 109,
+      "term": "Count",
+      "gloss": "計算符合筆數",
+      "category": "linq",
+      "level": 1
+    },
+    {
+      "id": 110,
+      "term": "GroupBy",
+      "gloss": "依鍵值分組",
+      "category": "linq",
+      "level": 2
     }
   ]
 }

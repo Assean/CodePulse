@@ -4,8 +4,8 @@
     "name": "PHP",
     "full_name": "PHP 常用語法",
     "track_type": "code",
-    "version": "1.0.0",
-    "updated_at": "2026-12-28"
+    "version": "1.1.0",
+    "updated_at": "2026-12-29"
   },
   "items": [
     {
@@ -286,6 +286,496 @@
       "term": "declare",
       "gloss": "設定執行指令",
       "category": "core",
+      "level": 2
+    },
+    {
+      "id": 41,
+      "term": "abstract",
+      "gloss": "抽象類別方法",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 42,
+      "term": "final",
+      "gloss": "禁止繼承覆寫",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 43,
+      "term": "trait",
+      "gloss": "水平複用特徵",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 44,
+      "term": "use",
+      "gloss": "引入命名空間",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 45,
+      "term": "new",
+      "gloss": "建立物件實例",
+      "category": "oop",
+      "level": 1
+    },
+    {
+      "id": 46,
+      "term": "clone",
+      "gloss": "複製物件實例",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 47,
+      "term": "instanceof",
+      "gloss": "檢查物件型別",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 48,
+      "term": "parent",
+      "gloss": "參照父類別",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 49,
+      "term": "self",
+      "gloss": "參照目前類別",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 50,
+      "term": "global",
+      "gloss": "引用全域變數",
+      "category": "core",
+      "level": 2
+    },
+    {
+      "id": 51,
+      "term": "unset",
+      "gloss": "銷毀變數元素",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 52,
+      "term": "const",
+      "gloss": "定義類別常數",
+      "category": "core",
+      "level": 1
+    },
+    {
+      "id": 53,
+      "term": "define",
+      "gloss": "定義全域常數",
+      "category": "core",
+      "level": 1
+    },
+    {
+      "id": 54,
+      "term": "defined",
+      "gloss": "常數是否已定",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 55,
+      "term": "var_dump",
+      "gloss": "輸出型別與值",
+      "category": "debug",
+      "level": 1
+    },
+    {
+      "id": 56,
+      "term": "print_r",
+      "gloss": "可讀輸出陣列",
+      "category": "debug",
+      "level": 1
+    },
+    {
+      "id": 57,
+      "term": "die",
+      "gloss": "輸出並終止",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 58,
+      "term": "exit",
+      "gloss": "終止程式執行",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 59,
+      "term": "yield",
+      "gloss": "產生器回傳",
+      "category": "func",
+      "level": 3
+    },
+    {
+      "id": 60,
+      "term": "fn",
+      "gloss": "箭頭函式宣告",
+      "category": "func",
+      "level": 2
+    },
+    {
+      "id": 61,
+      "term": "callable",
+      "gloss": "可呼叫型別",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 62,
+      "term": "mixed",
+      "gloss": "任意型別宣告",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 63,
+      "term": "void",
+      "gloss": "無回傳值型別",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 64,
+      "term": "bool",
+      "gloss": "布林型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 65,
+      "term": "int",
+      "gloss": "整數型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 66,
+      "term": "float",
+      "gloss": "浮點數型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 67,
+      "term": "string",
+      "gloss": "字串型別",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 68,
+      "term": "iterable",
+      "gloss": "可遍歷型別",
+      "category": "type",
+      "level": 3
+    },
+    {
+      "id": 69,
+      "term": "object",
+      "gloss": "物件型別",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 70,
+      "term": "null",
+      "gloss": "空值",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 71,
+      "term": "enum",
+      "gloss": "列舉型別宣告",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 72,
+      "term": "require_once",
+      "gloss": "僅載入一次檔",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 73,
+      "term": "include_once",
+      "gloss": "僅含入一次檔",
+      "category": "io",
+      "level": 2
+    },
+    {
+      "id": 74,
+      "term": "file_get_contents",
+      "gloss": "讀取整份檔案",
+      "category": "io",
+      "level": 2
+    },
+    {
+      "id": 75,
+      "term": "file_put_contents",
+      "gloss": "寫入整份檔案",
+      "category": "io",
+      "level": 2
+    },
+    {
+      "id": 76,
+      "term": "is_file",
+      "gloss": "是否為檔案",
+      "category": "io",
+      "level": 2
+    },
+    {
+      "id": 77,
+      "term": "is_dir",
+      "gloss": "是否為目錄",
+      "category": "io",
+      "level": 2
+    },
+    {
+      "id": 78,
+      "term": "array_push",
+      "gloss": "尾端加入元素",
+      "category": "array",
+      "level": 1
+    },
+    {
+      "id": 79,
+      "term": "array_pop",
+      "gloss": "取出尾端元素",
+      "category": "array",
+      "level": 1
+    },
+    {
+      "id": 80,
+      "term": "array_shift",
+      "gloss": "取出首端元素",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 81,
+      "term": "array_merge",
+      "gloss": "合併多個陣列",
+      "category": "array",
+      "level": 1
+    },
+    {
+      "id": 82,
+      "term": "array_keys",
+      "gloss": "取得所有鍵名",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 83,
+      "term": "array_values",
+      "gloss": "取得所有值",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 84,
+      "term": "array_map",
+      "gloss": "映射轉換陣列",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 85,
+      "term": "array_filter",
+      "gloss": "篩選陣列元素",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 86,
+      "term": "array_reduce",
+      "gloss": "歸納累計陣列",
+      "category": "array",
+      "level": 3
+    },
+    {
+      "id": 87,
+      "term": "in_array",
+      "gloss": "檢查值在陣列",
+      "category": "array",
+      "level": 1
+    },
+    {
+      "id": 88,
+      "term": "sort",
+      "gloss": "升冪排序陣列",
+      "category": "array",
+      "level": 1
+    },
+    {
+      "id": 89,
+      "term": "ksort",
+      "gloss": "依鍵名排序",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 90,
+      "term": "rsort",
+      "gloss": "降冪排序陣列",
+      "category": "array",
+      "level": 2
+    },
+    {
+      "id": 91,
+      "term": "substr",
+      "gloss": "擷取子字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 92,
+      "term": "strpos",
+      "gloss": "尋找字串位置",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 93,
+      "term": "str_replace",
+      "gloss": "取代字串內容",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 94,
+      "term": "strtolower",
+      "gloss": "轉為小寫字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 95,
+      "term": "strtoupper",
+      "gloss": "轉為大寫字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 96,
+      "term": "sprintf",
+      "gloss": "格式化字串",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 97,
+      "term": "preg_match",
+      "gloss": "正則比對字串",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 98,
+      "term": "preg_replace",
+      "gloss": "正則取代字串",
+      "category": "string",
+      "level": 3
+    },
+    {
+      "id": 99,
+      "term": "htmlspecialchars",
+      "gloss": "跳脫HTML字元",
+      "category": "security",
+      "level": 2
+    },
+    {
+      "id": 100,
+      "term": "password_hash",
+      "gloss": "雜湊加密密碼",
+      "category": "security",
+      "level": 2
+    },
+    {
+      "id": 101,
+      "term": "password_verify",
+      "gloss": "驗證密碼雜湊",
+      "category": "security",
+      "level": 2
+    },
+    {
+      "id": 102,
+      "term": "hash_hmac",
+      "gloss": "產生HMAC簽章",
+      "category": "security",
+      "level": 3
+    },
+    {
+      "id": 103,
+      "term": "session_start",
+      "gloss": "啟動工作階段",
+      "category": "web",
+      "level": 1
+    },
+    {
+      "id": 104,
+      "term": "header",
+      "gloss": "送出HTTP標頭",
+      "category": "web",
+      "level": 2
+    },
+    {
+      "id": 105,
+      "term": "http_response_code",
+      "gloss": "設定狀態碼",
+      "category": "web",
+      "level": 2
+    },
+    {
+      "id": 106,
+      "term": "urlencode",
+      "gloss": "URL編碼字串",
+      "category": "web",
+      "level": 2
+    },
+    {
+      "id": 107,
+      "term": "filter_var",
+      "gloss": "驗證過濾變數",
+      "category": "security",
+      "level": 2
+    },
+    {
+      "id": 108,
+      "term": "is_array",
+      "gloss": "是否為陣列",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 109,
+      "term": "is_null",
+      "gloss": "是否為空值",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 110,
+      "term": "microtime",
+      "gloss": "取得微秒時間",
+      "category": "time",
       "level": 2
     }
   ]

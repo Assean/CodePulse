@@ -4,8 +4,8 @@
     "name": "Python",
     "full_name": "Python 常用語法",
     "track_type": "code",
-    "version": "1.0.0",
-    "updated_at": "2026-12-28"
+    "version": "1.1.0",
+    "updated_at": "2026-12-29"
   },
   "items": [
     {
@@ -287,6 +287,496 @@
       "gloss": "等待非同步",
       "category": "async",
       "level": 3
+    },
+    {
+      "id": 41,
+      "term": "if",
+      "gloss": "條件判斷",
+      "category": "control",
+      "level": 1
+    },
+    {
+      "id": 42,
+      "term": "in",
+      "gloss": "成員關係檢查",
+      "category": "operator",
+      "level": 1
+    },
+    {
+      "id": 43,
+      "term": "is",
+      "gloss": "物件身分比對",
+      "category": "operator",
+      "level": 1
+    },
+    {
+      "id": 44,
+      "term": "not",
+      "gloss": "邏輯否定",
+      "category": "operator",
+      "level": 1
+    },
+    {
+      "id": 45,
+      "term": "and",
+      "gloss": "邏輯且運算",
+      "category": "operator",
+      "level": 1
+    },
+    {
+      "id": 46,
+      "term": "or",
+      "gloss": "邏輯或運算",
+      "category": "operator",
+      "level": 1
+    },
+    {
+      "id": 47,
+      "term": "global",
+      "gloss": "宣告全域變數",
+      "category": "scope",
+      "level": 2
+    },
+    {
+      "id": 48,
+      "term": "nonlocal",
+      "gloss": "外層函式變數",
+      "category": "scope",
+      "level": 3
+    },
+    {
+      "id": 49,
+      "term": "del",
+      "gloss": "刪除變數元素",
+      "category": "core",
+      "level": 1
+    },
+    {
+      "id": 50,
+      "term": "assert",
+      "gloss": "除錯斷言檢查",
+      "category": "debug",
+      "level": 2
+    },
+    {
+      "id": 51,
+      "term": "match",
+      "gloss": "結構模式比對",
+      "category": "control",
+      "level": 2
+    },
+    {
+      "id": 52,
+      "term": "case",
+      "gloss": "比對分支條件",
+      "category": "control",
+      "level": 2
+    },
+    {
+      "id": 53,
+      "term": "type",
+      "gloss": "查看物件型別",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 54,
+      "term": "isinstance",
+      "gloss": "檢查實體型別",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 55,
+      "term": "issubclass",
+      "gloss": "檢查繼承關係",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 56,
+      "term": "int",
+      "gloss": "整數型別轉換",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 57,
+      "term": "float",
+      "gloss": "浮點型別轉換",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 58,
+      "term": "str",
+      "gloss": "字串型別轉換",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 59,
+      "term": "bool",
+      "gloss": "布林型別轉換",
+      "category": "type",
+      "level": 1
+    },
+    {
+      "id": 60,
+      "term": "bytes",
+      "gloss": "位元組序列",
+      "category": "type",
+      "level": 2
+    },
+    {
+      "id": 61,
+      "term": "sum",
+      "gloss": "計算總和",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 62,
+      "term": "min",
+      "gloss": "取得最小值",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 63,
+      "term": "max",
+      "gloss": "取得最大值",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 64,
+      "term": "abs",
+      "gloss": "取得絕對值",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 65,
+      "term": "round",
+      "gloss": "四捨五入數值",
+      "category": "builtin",
+      "level": 1
+    },
+    {
+      "id": 66,
+      "term": "pow",
+      "gloss": "計算次方",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 67,
+      "term": "divmod",
+      "gloss": "同時取商與餘",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 68,
+      "term": "all",
+      "gloss": "全部為真則真",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 69,
+      "term": "any",
+      "gloss": "任一為真則真",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 70,
+      "term": "map",
+      "gloss": "對序列套函式",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 71,
+      "term": "filter",
+      "gloss": "篩選序列元素",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 72,
+      "term": "reversed",
+      "gloss": "反向迭代序列",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 73,
+      "term": "open",
+      "gloss": "開啟檔案物件",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 74,
+      "term": "read",
+      "gloss": "讀取檔案內容",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 75,
+      "term": "write",
+      "gloss": "寫入檔案內容",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 76,
+      "term": "close",
+      "gloss": "關閉檔案資源",
+      "category": "io",
+      "level": 1
+    },
+    {
+      "id": 77,
+      "term": "extend",
+      "gloss": "串接多個元素",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 78,
+      "term": "insert",
+      "gloss": "指定位置插入",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 79,
+      "term": "pop",
+      "gloss": "移除並回傳項",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 80,
+      "term": "remove",
+      "gloss": "移除指定元素",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 81,
+      "term": "clear",
+      "gloss": "清空容器內容",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 82,
+      "term": "sort",
+      "gloss": "原地排序串列",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 83,
+      "term": "reverse",
+      "gloss": "原地反轉串列",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 84,
+      "term": "index",
+      "gloss": "尋找元素索引",
+      "category": "list",
+      "level": 2
+    },
+    {
+      "id": 85,
+      "term": "count",
+      "gloss": "計算出現次數",
+      "category": "list",
+      "level": 1
+    },
+    {
+      "id": 86,
+      "term": "copy",
+      "gloss": "淺複製容器",
+      "category": "list",
+      "level": 2
+    },
+    {
+      "id": 87,
+      "term": "keys",
+      "gloss": "字典所有鍵",
+      "category": "dict",
+      "level": 1
+    },
+    {
+      "id": 88,
+      "term": "values",
+      "gloss": "字典所有值",
+      "category": "dict",
+      "level": 1
+    },
+    {
+      "id": 89,
+      "term": "items",
+      "gloss": "字典鍵值對組",
+      "category": "dict",
+      "level": 1
+    },
+    {
+      "id": 90,
+      "term": "get",
+      "gloss": "安全取字典值",
+      "category": "dict",
+      "level": 1
+    },
+    {
+      "id": 91,
+      "term": "update",
+      "gloss": "更新字典內容",
+      "category": "dict",
+      "level": 2
+    },
+    {
+      "id": 92,
+      "term": "join",
+      "gloss": "串接字串清單",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 93,
+      "term": "replace",
+      "gloss": "取代子字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 94,
+      "term": "find",
+      "gloss": "搜尋子字串位",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 95,
+      "term": "lower",
+      "gloss": "轉成小寫",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 96,
+      "term": "upper",
+      "gloss": "轉成大寫",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 97,
+      "term": "title",
+      "gloss": "單字首字大寫",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 98,
+      "term": "startswith",
+      "gloss": "檢查開頭前綴",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 99,
+      "term": "endswith",
+      "gloss": "檢查結尾後綴",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 100,
+      "term": "format",
+      "gloss": "格式化字串",
+      "category": "string",
+      "level": 1
+    },
+    {
+      "id": 101,
+      "term": "isdigit",
+      "gloss": "是否全為數字",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 102,
+      "term": "isalpha",
+      "gloss": "是否全為字母",
+      "category": "string",
+      "level": 2
+    },
+    {
+      "id": 103,
+      "term": "super",
+      "gloss": "呼叫父類方法",
+      "category": "oop",
+      "level": 2
+    },
+    {
+      "id": 104,
+      "term": "property",
+      "gloss": "定義屬性存取",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 105,
+      "term": "staticmethod",
+      "gloss": "靜態方法裝飾",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 106,
+      "term": "classmethod",
+      "gloss": "類別方法裝飾",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 107,
+      "term": "dataclass",
+      "gloss": "資料類別裝飾",
+      "category": "oop",
+      "level": 3
+    },
+    {
+      "id": 108,
+      "term": "hasattr",
+      "gloss": "檢查有無屬性",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 109,
+      "term": "getattr",
+      "gloss": "動態取得屬性",
+      "category": "builtin",
+      "level": 2
+    },
+    {
+      "id": 110,
+      "term": "setattr",
+      "gloss": "動態設定屬性",
+      "category": "builtin",
+      "level": 2
     }
   ]
 }

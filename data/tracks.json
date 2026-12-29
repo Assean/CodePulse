@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated_at": "2026-12-28",
+  "version": "1.1.0",
+  "updated_at": "2026-12-29",
   "tracks": [
     {
       "track_id": "php",
@@ -8,7 +8,7 @@
       "full_name": "PHP 常用語法",
       "track_type": "code",
       "file": "./data/php.json",
-      "count": 40
+      "count": 110
     },
     {
       "track_id": "python",
@@ -16,7 +16,7 @@
       "full_name": "Python 常用語法",
       "track_type": "code",
       "file": "./data/python.json",
-      "count": 40
+      "count": 110
     },
     {
       "track_id": "csharp",
@@ -24,7 +24,7 @@
       "full_name": "C# 常用語法",
       "track_type": "code",
       "file": "./data/csharp.json",
-      "count": 40
+      "count": 110
     },
     {
       "track_id": "en_1200",
